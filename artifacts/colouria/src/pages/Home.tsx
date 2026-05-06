@@ -1,6 +1,182 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { RefreshCcw, Palette } from "lucide-react";
+
+const RAINBOW = ["#FF2D2D", "#FF8C00", "#FFD700", "#22C55E", "#1A56FF", "#9333EA", "#FF2D2D", "#FF8C00"];
+
+function seededRandom(seed: number) {
+  const x = Math.sin(seed + 1) * 10000;
+  return x - Math.floor(x);
+}
+
+function BackgroundAnimations() {
+  const particles = useMemo(() => Array.from({ length: 28 }, (_, i) => ({
+    id: i,
+    color: RAINBOW[i % RAINBOW.length],
+    size: 4 + seededRandom(i * 3) * 10,
+    x: seededRandom(i * 7) * 100,
+    duration: 8 + seededRandom(i * 11) * 14,
+    delay: seededRandom(i * 5) * 10,
+    drift: (seededRandom(i * 13) - 0.5) * 120,
+    startY: 60 + seededRandom(i * 17) * 40,
+  })), []);
+
+  const rings = useMemo(() => Array.from({ length: 7 }, (_, i) => ({
+    id: i,
+    color: RAINBOW[i % RAINBOW.length],
+    size: 60 + seededRandom(i * 9) * 120,
+    x: 5 + seededRandom(i * 3) * 90,
+    y: 10 + seededRandom(i * 7) * 80,
+    duration: 4 + seededRandom(i * 13) * 6,
+    delay: seededRandom(i * 11) * 5,
+  })), []);
+
+  const stars = useMemo(() => Array.from({ length: 12 }, (_, i) => ({
+    id: i,
+    x: seededRandom(i * 19) * 100,
+    y: seededRandom(i * 23) * 100,
+    duration: 3 + seededRandom(i * 7) * 5,
+    delay: seededRandom(i * 11) * 8,
+  })), []);
+
+  const meteors = useMemo(() => Array.from({ length: 5 }, (_, i) => ({
+    id: i,
+    color: RAINBOW[i % RAINBOW.length],
+    startX: 10 + seededRandom(i * 29) * 70,
+    duration: 2.5 + seededRandom(i * 17) * 2,
+    delay: 2 + seededRandom(i * 13) * 12,
+  })), []);
+
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {/* Floating rising particles */}
+      {particles.map((p) => (
+        <motion.div
+          key={`p-${p.id}`}
+          className="absolute rounded-full"
+          style={{
+            width: p.size, height: p.size,
+            left: `${p.x}%`,
+            bottom: `-${p.size}px`,
+            backgroundColor: p.color,
+            filter: "blur(1px)",
+            boxShadow: `0 0 ${p.size * 2}px ${p.color}88`,
+          }}
+          animate={{
+            y: [`0px`, `-${window.innerHeight * 1.2}px`],
+            x: [`0px`, `${p.drift}px`],
+            opacity: [0, 0.7, 0.7, 0],
+            scale: [0.5, 1, 1, 0.3],
+          }}
+          transition={{
+            duration: p.duration,
+            delay: p.delay,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+
+      {/* Pulsing glow rings */}
+      {rings.map((r) => (
+        <motion.div
+          key={`r-${r.id}`}
+          className="absolute rounded-full border"
+          style={{
+            width: r.size, height: r.size,
+            left: `${r.x}%`,
+            top: `${r.y}%`,
+            borderColor: `${r.color}30`,
+            borderWidth: 1,
+            transform: "translate(-50%, -50%)",
+          }}
+          animate={{
+            scale: [1, 1.6, 1],
+            opacity: [0.08, 0.25, 0.08],
+          }}
+          transition={{
+            duration: r.duration,
+            delay: r.delay,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+      ))}
+
+      {/* Twinkling stars */}
+      {stars.map((s) => (
+        <motion.div
+          key={`s-${s.id}`}
+          className="absolute"
+          style={{ left: `${s.x}%`, top: `${s.y}%` }}
+          animate={{ opacity: [0, 0.8, 0], scale: [0.5, 1.2, 0.5] }}
+          transition={{ duration: s.duration, delay: s.delay, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <div className="w-1 h-1 rounded-full bg-white" style={{ boxShadow: "0 0 4px 2px rgba(255,255,255,0.6)" }} />
+        </motion.div>
+      ))}
+
+      {/* Shooting meteors */}
+      {meteors.map((m) => (
+        <motion.div
+          key={`m-${m.id}`}
+          className="absolute"
+          style={{ left: `${m.startX}%`, top: "-4px" }}
+          animate={{
+            x: [0, 200],
+            y: [0, 300],
+            opacity: [0, 1, 1, 0],
+          }}
+          transition={{
+            duration: m.duration,
+            delay: m.delay,
+            repeat: Infinity,
+            repeatDelay: 6 + seededRandom(m.id * 31) * 10,
+            ease: "easeIn",
+          }}
+        >
+          <div
+            className="h-px rounded-full"
+            style={{
+              width: 80,
+              background: `linear-gradient(90deg, transparent, ${m.color})`,
+              transform: "rotate(55deg)",
+              transformOrigin: "left center",
+              boxShadow: `0 0 6px ${m.color}`,
+            }}
+          />
+        </motion.div>
+      ))}
+
+      {/* Aurora wave at the bottom */}
+      <motion.div
+        className="absolute bottom-0 left-0 right-0 h-48 pointer-events-none"
+        style={{
+          background: "linear-gradient(180deg, transparent 0%, rgba(147,51,234,0.06) 40%, rgba(26,86,255,0.1) 70%, rgba(255,45,45,0.07) 100%)",
+        }}
+        animate={{ opacity: [0.5, 1, 0.5] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+      />
+
+      {/* Moving aurora band across the middle */}
+      <motion.div
+        className="absolute left-0 right-0 pointer-events-none"
+        style={{
+          height: 2,
+          top: "35%",
+          background: "linear-gradient(90deg, transparent, #FF2D2D44, #FFD70044, #22C55E44, #1A56FF44, #9333EA44, transparent)",
+          filter: "blur(8px)",
+        }}
+        animate={{
+          scaleX: [0.8, 1.1, 0.8],
+          opacity: [0.3, 0.7, 0.3],
+          y: [-20, 20, -20],
+        }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      />
+    </div>
+  );
+}
 
 type BaseColor = {
   id: string;
@@ -153,6 +329,8 @@ export default function Home() {
     <div className="relative min-h-[100dvh] w-full flex flex-col items-center overflow-hidden font-sans select-none"
       style={{ background: "linear-gradient(135deg, #0f0c29 0%, #302b63 45%, #24243e 100%)" }}
     >
+      <BackgroundAnimations />
+
       {/* Animated floating orbs */}
       {[
         { color: "#FF2D2D", size: 320, x: "-10%", y: "-5%", delay: 0 },
