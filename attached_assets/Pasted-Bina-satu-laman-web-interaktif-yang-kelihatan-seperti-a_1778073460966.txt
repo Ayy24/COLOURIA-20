@@ -1,0 +1,198 @@
+Bina satu laman web interaktif yang kelihatan seperti aplikasi sebenar bernama COLOURIA menggunakan HTML, CSS, dan JavaScript (tanpa framework, tetapi boleh guna Canvas API jika perlu).
+
+---
+
+## 🌈 MATLAMAT UTAMA
+
+Mewujudkan pengalaman pembelajaran warna yang:
+
+- Interaktif
+- Visual (warna benar-benar “bercampur”)
+- Responsif
+- Mesra murid sekolah rendah
+- Sepenuhnya dalam Bahasa Melayu yang mudah dan betul
+
+---
+
+## 🧩 STRUKTUR HALAMAN
+
+Satu halaman utama dengan 2 tab interaktif:
+
+🔘 Tab 1: Sekunder (Asas)
+🔘 Tab 2: Tertier (Lanjutan)
+
+Tab mesti:
+
+- Boleh ditekan
+- Ada animasi peralihan (fade atau slide)
+- Menunjukkan bahagian aktif dengan jelas
+
+---
+
+## 🎨 TAB 1: CAMPURAN WARNA SEKUNDER
+
+### Paparan:
+
+- Tajuk: “Campuran Warna Sekunder”
+- 3 butang warna besar:
+  - Merah (#FF0000)
+  - Biru (#0000FF)
+  - Kuning (#FFFF00)
+
+---
+
+### Interaksi:
+
+- Pengguna hanya boleh pilih 2 warna
+- Warna yang dipilih akan:
+  - Highlight (contoh: glow atau border)
+  - Disimpan sebagai pilihan aktif
+
+---
+
+### Logik Campuran (WAJIB TEPAT):
+
+- Merah + Biru → Ungu (#800080)
+- Merah + Kuning → Oren (#FFA500)
+- Biru + Kuning → Hijau (#008000)
+
+---
+
+### Animasi (PENTING):
+
+Apabila 2 warna dipilih:
+
+- Paparkan animasi “blending”:
+  - Guna gradient atau canvas blending
+  - Tempoh: 0.5–1 saat
+  - Elakkan perubahan warna secara tiba-tiba
+- Tambah efek:
+  - Sedikit “pulse” atau “glow” selepas berjaya
+
+---
+
+### Output:
+
+Paparkan di tengah:
+
+- Kotak warna hasil (besar)
+- Teks:
+
+Contoh:
+“Merah campur Biru menghasilkan Ungu (Warna Sekunder)”
+
+---
+
+## 🎨 TAB 2: CAMPURAN WARNA TERTIER
+
+### Paparan:
+
+- Tajuk: “Campuran Warna Tertier”
+- 6 pilihan warna:
+  - Merah, Biru, Kuning
+  - Hijau, Oren, Ungu
+
+---
+
+### Logik (WAJIB KETAT):
+
+- Hanya benarkan:
+  👉 1 warna primer + 1 warna sekunder
+
+Jika salah:
+
+- Paparkan mesej:
+  “Gabungan tidak sah untuk warna tertier”
+
+---
+
+### Contoh sah:
+
+- Merah + Oren → Merah-Jingga
+- Kuning + Hijau → Kuning-Hijau
+- Biru + Ungu → Biru-Ungu
+
+---
+
+### Output:
+
+Contoh:
+“Merah campur Oren menghasilkan Merah-Jingga (Warna Tertier)”
+
+---
+
+## ⚠️ PERATURAN GLOBAL
+
+- Maksimum 2 warna sahaja
+- Jika pengguna pilih lebih:
+  - Paparkan:
+    “Sila pilih 2 warna sahaja”
+  - Tambah animasi kecil (shake)
+
+---
+
+## 🔘 KAWALAN TAMBAHAN
+
+- Butang Reset
+- Kosongkan semua pilihan
+- Buang highlight
+- Reset paparan hasil
+
+---
+
+## ✨ REKA BENTUK & UX
+
+- Gaya:
+  - Ceria
+  - Moden
+  - Minimal tetapi menarik
+- Gunakan:
+  - Butang bulat / soft shape
+  - Shadow lembut
+  - Susun atur tengah (centered)
+
+---
+
+## 📱 RESPONSIF
+
+- Berfungsi dengan baik di:
+  - Telefon
+  - Tablet
+- Susun atur menyesuaikan skrin kecil
+
+---
+
+## 🔊 BONUS (JIKA BOLEH)
+
+- Tambah bunyi pendek apabila campuran berjaya
+- Contoh:
+  “pop” atau suara ringkas
+
+---
+
+## ⚙️ STRUKTUR KOD
+
+Pisahkan fail:
+
+- index.html
+- style.css
+- script.js
+
+Kod mesti:
+
+- Kemas
+- Mudah difahami
+- Ada komen ringkas
+
+---
+
+## 🚀 HASIL AKHIR
+
+Laman mesti:
+
+- Terasa seperti aplikasi sebenar, bukan demo
+- Warna nampak “hidup” semasa bercampur
+- Interaksi lancar dan memuaskan
+- Membantu murid belajar melalui pengalaman visual dan tindakan
+
+SEMUA teks, label, dan arahan mesti dalam Bahasa Melayu sepenuhnya (tanpa campuran English)
