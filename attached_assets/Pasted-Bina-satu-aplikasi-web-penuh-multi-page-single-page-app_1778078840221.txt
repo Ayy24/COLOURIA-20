@@ -1,0 +1,110 @@
+Bina satu aplikasi web penuh (multi-page single-page application) bernama COLOURIA 2.0 menggunakan HTML, CSS, dan JavaScript tanpa framework.
+
+---
+
+## 🚨 PERATURAN UTAMA (WAJIB IKUT)
+
+- Aplikasi mesti mempunyai multiple screens / views
+- Semua views disimpan dalam satu HTML tetapi dipaparkan melalui JavaScript (SPA logic)
+- Gunakan navigation system untuk tukar antara halaman
+- Jangan hasilkan hanya satu halaman static
+
+---
+
+## 🧭 STRUKTUR APLIKASI (WAJIB ADA SEMUA)
+
+### 🏠 1. HOME SCREEN
+- Logo COLOURIA 2.0
+- Menu navigasi utama:
+  - Lens
+  - Smart Mix
+  - Smart Suggest
+  - Game Mode
+  - Experiment Lab
+  - Progress
+
+---
+
+### 📱 2. LENS MODE (SIMULATED CAMERA)
+- Gunakan camera API jika boleh
+- Jika tidak, guna image upload / preset images
+- Klik objek → detect warna
+- Paparkan:
+  - Nama warna
+  - Kategori warna
+  - Campuran warna
+
+---
+
+### 🎨 3. SMART MIX MODE
+- Tab Sekunder + Tertier
+- Campuran warna interaktif
+- Animasi blending realistik
+- Logik warna mesti tepat
+
+---
+
+### 🧠 4. SMART SUGGEST MODE
+- Pilih warna target
+- Sistem cadangkan formula campuran
+
+---
+
+### 🎮 5. GAME MODE
+- Quiz warna
+- Match objek
+- Sistem markah + bintang
+
+---
+
+### 🧪 6. EXPERIMENT LAB
+- Free mixing tanpa had
+- Real-time color blending
+
+---
+
+### 📊 7. PROGRESS SYSTEM
+- Gunakan localStorage
+- Track:
+  - warna dipelajari
+  - skor game
+  - level pengguna
+
+---
+
+## 🧭 NAVIGATION SYSTEM (SANGAT PENTING)
+
+- Gunakan JavaScript untuk switch view:
+  - showHome()
+  - showLens()
+  - showMix()
+  - showGame()
+- Hanya satu view aktif pada satu masa
+- View lain mesti hidden
+
+---
+
+## 🎨 UI REQUIREMENTS
+
+- Design seperti aplikasi mobile
+- Smooth transition antara screens
+- Ceria, moden, mesra murid
+- Button besar dan jelas
+
+---
+
+## ⚙️ TECH REQUIREMENTS
+
+- index.html (semua views dalam satu file)
+- style.css
+- script.js
+- Modular functions untuk setiap screen
+
+---
+
+## 🚀 HASIL AKHIR
+
+Aplikasi mesti:
+- Ada banyak “screen sebenar”, bukan sekadar section
+- Boleh navigate seperti app sebenar
+- Rasa seperti produk pendidikan interaktif, bukan laman statik
