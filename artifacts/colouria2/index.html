@@ -187,32 +187,32 @@
   <div class="home-grid">
     <div class="hcard" onclick="go('lens')" style="border-color:rgba(255,215,0,.3)">
       <div class="hcard-ico">🔍</div>
-      <div><div class="hcard-name">Lens</div><div class="hcard-desc">Kesan warna dari kamera atau imej</div></div>
+      <div><div class="hcard-name">Kesan Warna</div><div class="hcard-desc">Teka warna dari gambar atau kamera</div></div>
       <div class="hcard-pill" style="background:rgba(255,215,0,.15);color:#FFD700">KAMERA</div>
     </div>
     <div class="hcard" onclick="go('mix')" style="border-color:rgba(147,51,234,.3)">
       <div class="hcard-ico">🎨</div>
-      <div><div class="hcard-name">Smart Mix</div><div class="hcard-desc">Gaul dan campurkan warna</div></div>
-      <div class="hcard-pill" style="background:rgba(147,51,234,.15);color:#9333EA">INTERAKTIF</div>
+      <div><div class="hcard-name">Campuran Warna</div><div class="hcard-desc">Pilih 2 warna dan gaul sama!</div></div>
+      <div class="hcard-pill" style="background:rgba(147,51,234,.15);color:#9333EA">SERONOK</div>
     </div>
     <div class="hcard" onclick="go('suggest')" style="border-color:rgba(34,197,94,.3)">
       <div class="hcard-ico">💡</div>
-      <div><div class="hcard-name">Smart Suggest</div><div class="hcard-desc">Cadangan harmoni warna</div></div>
-      <div class="hcard-pill" style="background:rgba(34,197,94,.15);color:#22C55E">HARMONI</div>
+      <div><div class="hcard-name">Padanan Warna</div><div class="hcard-desc">Lihat warna yang cantik dipasangkan</div></div>
+      <div class="hcard-pill" style="background:rgba(34,197,94,.15);color:#22C55E">CADANGAN</div>
     </div>
     <div class="hcard" onclick="go('game')" style="border-color:rgba(255,45,45,.3)">
       <div class="hcard-ico">🎮</div>
-      <div><div class="hcard-name">Game Mode</div><div class="hcard-desc">Uji pengetahuan warna kamu</div></div>
+      <div><div class="hcard-name">Kuiz Warna</div><div class="hcard-desc">Cuba teka warna dengan betul!</div></div>
       <div class="hcard-pill" style="background:rgba(255,45,45,.15);color:#FF2D2D">SEGERA</div>
     </div>
     <div class="hcard" onclick="go('lab')" style="border-color:rgba(26,86,255,.3)">
       <div class="hcard-ico">🧪</div>
-      <div><div class="hcard-name">Experiment Lab</div><div class="hcard-desc">Campuran bebas tanpa had</div></div>
+      <div><div class="hcard-name">Makmal Warna</div><div class="hcard-desc">Campur warna sesuka hati!</div></div>
       <div class="hcard-pill" style="background:rgba(26,86,255,.15);color:#1A56FF">BEBAS</div>
     </div>
     <div class="hcard" onclick="go('progress')" style="border-color:rgba(255,140,0,.3)">
       <div class="hcard-ico">📊</div>
-      <div><div class="hcard-name">Progress</div><div class="hcard-desc">Rekod pembelajaran kamu</div></div>
+      <div><div class="hcard-name">Rekod Saya</div><div class="hcard-desc">Tengok berapa warna dah belajar!</div></div>
       <div class="hcard-pill" style="background:rgba(255,140,0,.15);color:#FF8C00">REKOD</div>
     </div>
   </div>
@@ -222,8 +222,7 @@
 <div id="screen-lens" class="screen">
   <div class="hdr">
     <button class="back-btn" onclick="go('home')">←</button>
-    <span class="hdr-title">Lens Mode</span>
-    <span style="font-size:22px">🔍</span>
+    <span class="hdr-title">🔍 Kesan Warna</span>
   </div>
   <div class="lens-view" id="lensView">
     <video id="lens-video" autoplay playsinline muted></video>
@@ -232,11 +231,11 @@
     <div class="lens-ring"></div>
   </div>
   <div class="lens-btn-row">
-    <button class="btn" id="lensActBtn" onclick="lensActivate()" style="flex:1">📷 Aktifkan Kamera</button>
-    <button class="btn btn-ghost" onclick="document.getElementById('lensFile').click()" style="flex:1">🖼️ Muat Naik</button>
+    <button class="btn" id="lensActBtn" onclick="lensActivate()" style="flex:1">📷 Buka Kamera</button>
+    <button class="btn btn-ghost" onclick="document.getElementById('lensFile').click()" style="flex:1">🖼️ Pilih Gambar</button>
     <input type="file" id="lensFile" accept="image/*" style="display:none" onchange="lensUpload(event)">
   </div>
-  <div class="lens-hint">Tekan pada imej untuk kesan warna · Atau pilih warna pratetap di bawah</div>
+  <div class="lens-hint">👆 Tekan pada gambar untuk tahu nama warnanya · Atau pilih warna di bawah</div>
   <div class="preset-row" id="presetRow"></div>
   <div class="lens-panel card" id="lensPanel" style="background:var(--card);border:1px solid var(--card-b);border-radius:16px;padding:14px">
     <div class="lens-swatch-row">
@@ -244,9 +243,9 @@
       <div><div class="lens-name" id="lensName">-</div><div class="lens-cat" id="lensCat">-</div></div>
     </div>
     <div class="lens-grid">
-      <div class="lens-item"><div class="lens-lbl">Kategori</div><div class="lens-val" id="lensKat">-</div></div>
-      <div class="lens-item"><div class="lens-lbl">Kod Hex</div><div class="lens-val" id="lensHexVal" style="font-family:monospace">-</div></div>
-      <div class="lens-item" style="grid-column:1/-1"><div class="lens-lbl">Maklumat Campuran</div><div class="lens-val" id="lensMix" style="font-size:12px;font-weight:600;line-height:1.5">-</div></div>
+      <div class="lens-item"><div class="lens-lbl">Jenis Warna</div><div class="lens-val" id="lensKat">-</div></div>
+      <div class="lens-item"><div class="lens-lbl">Kod Warna</div><div class="lens-val" id="lensHexVal" style="font-family:monospace">-</div></div>
+      <div class="lens-item" style="grid-column:1/-1"><div class="lens-lbl">Cara Campuran</div><div class="lens-val" id="lensMix" style="font-size:12px;font-weight:600;line-height:1.5">-</div></div>
     </div>
   </div>
 </div>
@@ -255,23 +254,22 @@
 <div id="screen-mix" class="screen">
   <div class="hdr">
     <button class="back-btn" onclick="go('home')">←</button>
-    <span class="hdr-title">Smart Mix</span>
-    <span style="font-size:22px">🎨</span>
+    <span class="hdr-title">🎨 Campuran Warna</span>
   </div>
   <div style="padding:12px 14px 0">
     <div class="tabs" id="mixTabs">
-      <button class="tab on" onclick="mixSetTab('sekunder')">Warna Sekunder</button>
-      <button class="tab" onclick="mixSetTab('tertier')">Warna Tertier</button>
+      <button class="tab on" onclick="mixSetTab('sekunder')">🟢 Warna Sekunder</button>
+      <button class="tab" onclick="mixSetTab('tertier')">🔵 Warna Tertier</button>
     </div>
   </div>
   <div style="padding:10px 14px 0;font-size:13px;font-weight:800;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:6px">
-    🎨 <span id="mixTitle">Campuran Warna Sekunder</span>
+    <span id="mixTitle">🎨 Pilih 2 warna primer untuk dicampurkan!</span>
   </div>
   <div class="mix-tubes" id="mixTubes"></div>
   <div class="bowl-wrap" id="bowlWrap" style="display:none">
     <div class="bowl-hint-row">
       <div class="bowl-dot" id="bd1"></div>
-      <span>Gaul untuk campurkan</span>
+      <span>Gaul warna ini! 🌀</span>
       <div class="bowl-dot" id="bd2"></div>
     </div>
     <div class="bowl-outer" style="width:200px;height:200px">
@@ -287,7 +285,7 @@
         </div>
       </div>
     </div>
-    <div id="bowlHint">Gaul warna di sini!</div>
+    <div id="bowlHint">Gerakkan jari di dalam mangkuk! 🌀</div>
   </div>
   <div class="mix-result" id="mixResult">
     <div class="result-orb" id="resultOrb">
@@ -295,15 +293,15 @@
       <div class="result-name" id="resultName"></div>
     </div>
     <div class="result-caption" id="resultCaption"></div>
-    <button class="btn" onclick="mixReset()">↺ Mula Semula</button>
+    <button class="btn" onclick="mixReset()">↺ Cuba Lagi</button>
   </div>
   <div class="empty-hint" id="mixEmpty">
     <div class="empty-circles">
       <div class="empty-c" id="ec1"></div>
       <div class="empty-c" id="ec2"></div>
-      <span style="color:var(--dim);font-size:13px;font-weight:700" id="emptyTxt">Pilih 2 tiub cat</span>
+      <span style="color:var(--dim);font-size:13px;font-weight:700" id="emptyTxt">👆 Pilih 2 warna cat</span>
     </div>
-    <button onclick="mixReset()" style="background:none;border:none;color:var(--dim);font-size:11px;font-weight:700;cursor:pointer;display:none" id="clearBtn">Kosongkan pilihan</button>
+    <button onclick="mixReset()" style="background:none;border:none;color:var(--dim);font-size:11px;font-weight:700;cursor:pointer;display:none" id="clearBtn">Buang pilihan</button>
   </div>
 </div>
 
@@ -311,16 +309,15 @@
 <div id="screen-suggest" class="screen">
   <div class="hdr">
     <button class="back-btn" onclick="go('home')">←</button>
-    <span class="hdr-title">Smart Suggest</span>
-    <span style="font-size:22px">💡</span>
+    <span class="hdr-title">💡 Padanan Warna</span>
   </div>
   <div class="sug-top">
     <div class="sug-picker-row">
       <input type="color" id="sug-color" value="#FF2D2D">
-      <div><div class="sug-info-lbl">Pilih Warna Asas</div><div class="sug-info-name" id="sugBaseName">Merah</div></div>
+      <div><div class="sug-info-lbl">Pilih Warna Kamu</div><div class="sug-info-name" id="sugBaseName">Merah</div></div>
     </div>
   </div>
-  <div style="padding:0 14px 8px;font-size:12px;font-weight:700;color:var(--dim)">Harmoni warna yang dicadangkan:</div>
+  <div style="padding:0 14px 8px;font-size:12px;font-weight:700;color:var(--dim)">✨ Warna yang cantik dipasangkan bersama:</div>
   <div class="sug-grid" id="sugGrid"></div>
 </div>
 
@@ -328,14 +325,13 @@
 <div id="screen-game" class="screen">
   <div class="hdr">
     <button class="back-btn" onclick="go('home')">←</button>
-    <span class="hdr-title">Game Mode</span>
-    <span style="font-size:22px">🎮</span>
+    <span class="hdr-title">🎮 Kuiz Warna</span>
   </div>
   <div class="game-empty">
-    <div class="game-icon">🎮</div>
-    <div style="font-size:20px;font-weight:900;opacity:.5">Akan Datang!</div>
-    <div style="font-size:13px;color:var(--dim);text-align:center;line-height:1.6">Game Mode sedang dalam pembinaan.<br>Nantikan cabaran warna yang menarik!</div>
-    <button class="btn" onclick="go('home')">← Kembali ke Menu</button>
+    <div class="game-icon">🚧</div>
+    <div style="font-size:20px;font-weight:900;opacity:.6">Sedang Dibina!</div>
+    <div style="font-size:14px;color:var(--dim);text-align:center;line-height:1.8">Kuiz warna yang seronoklagi menarik<br>akan hadir tidak lama lagi! 🌈</div>
+    <button class="btn" onclick="go('home')">← Balik ke Menu</button>
   </div>
 </div>
 
@@ -343,12 +339,11 @@
 <div id="screen-lab" class="screen">
   <div class="hdr">
     <button class="back-btn" onclick="go('home')">←</button>
-    <span class="hdr-title">Experiment Lab</span>
-    <span style="font-size:22px">🧪</span>
+    <span class="hdr-title">🧪 Makmal Warna</span>
   </div>
-  <div style="padding:10px 14px 0;font-size:12px;font-weight:600;color:var(--dim)">Pilih dan campurkan mana-mana warna. Tekan tiub warna untuk tukar.</div>
+  <div style="padding:10px 14px 0;font-size:13px;font-weight:700;color:var(--dim)">Tekan bulatan warna untuk tukar warna. Campur sesuka hati! 🎨</div>
   <div class="lab-wells" id="labWells"></div>
-  <div class="lab-add"><button class="btn btn-ghost" onclick="labAdd()" id="labAddBtn" style="font-size:13px;padding:10px 18px">+ Tambah Warna</button></div>
+  <div class="lab-add"><button class="btn btn-ghost" onclick="labAdd()" id="labAddBtn" style="font-size:13px;padding:10px 18px">➕ Tambah Warna</button></div>
   <div class="lab-result-wrap">
     <div class="lab-result-orb" id="labOrb" style="background:#808080;box-shadow:0 0 40px #80808066">
       <div class="lab-rlbl">Hasil Campuran</div>
@@ -356,34 +351,33 @@
     </div>
     <div class="lab-hex" id="labHex">#------</div>
   </div>
-  <div class="lab-info"><div style="font-size:12px;color:var(--dim);font-weight:600;line-height:1.6" id="labInfo">Tambah sekurang-kurangnya 2 warna untuk melihat hasil campuran.</div></div>
+  <div class="lab-info"><div style="font-size:13px;color:var(--dim);font-weight:600;line-height:1.6" id="labInfo">Tambah 2 warna atau lebih untuk lihat hasil campuran! 🌈</div></div>
 </div>
 
 <!-- ══════════ PROGRESS ══════════ -->
 <div id="screen-progress" class="screen">
   <div class="hdr">
     <button class="back-btn" onclick="go('home')">←</button>
-    <span class="hdr-title">Progress Saya</span>
-    <span style="font-size:22px">📊</span>
+    <span class="hdr-title">📊 Rekod Saya</span>
   </div>
   <div class="prog-lvl">
     <div class="prog-lvl-row">
-      <div><div class="prog-lbl">Tahap</div><div class="prog-num" id="pLvlNum">1</div><div class="prog-name" id="pLvlName">Pemula Warna</div></div>
+      <div><div class="prog-lbl">Tahap Kamu</div><div class="prog-num" id="pLvlNum">1</div><div class="prog-name" id="pLvlName">Pemula Warna</div></div>
       <div style="font-size:52px" id="pLvlIco">🌱</div>
     </div>
     <div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--dim);margin-bottom:5px"><span>Kemajuan</span><span id="pXp">0 / 10 xp</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--dim);margin-bottom:5px"><span>Kemajuan kamu</span><span id="pXp">0 / 10 mata</span></div>
       <div class="prog-bar-wrap"><div class="prog-bar" id="pBar" style="width:0%"></div></div>
     </div>
   </div>
   <div class="prog-stats">
-    <div class="stat-c"><div class="stat-n" id="sCols">0</div><div class="stat-l">Warna Dipelajari</div></div>
+    <div class="stat-c"><div class="stat-n" id="sCols">0</div><div class="stat-l">Warna Belajar</div></div>
     <div class="stat-c"><div class="stat-n" id="sMix">0</div><div class="stat-l">Kali Gaul</div></div>
-    <div class="stat-c"><div class="stat-n" id="sScore">0</div><div class="stat-l">Markah</div></div>
+    <div class="stat-c"><div class="stat-n" id="sScore">0</div><div class="stat-l">Mata</div></div>
   </div>
-  <div class="prog-sec">Warna Dipelajari</div>
+  <div class="prog-sec">🎨 Warna yang Sudah Belajar</div>
   <div class="learned-grid" id="learnedGrid"></div>
-  <div class="prog-reset"><button class="btn btn-ghost" onclick="progReset()" style="font-size:12px;padding:9px 18px">🗑️ Tetapkan Semula</button></div>
+  <div class="prog-reset"><button class="btn btn-ghost" onclick="progReset()" style="font-size:12px;padding:9px 18px">🗑️ Mula Semula</button></div>
 </div>
 
 <script>
@@ -396,43 +390,43 @@ const SEC={
   'biru-kuning':{hex:'#008000',name:'Hijau'},'kuning-biru':{hex:'#008000',name:'Hijau'},
 };
 const TER={
-  'merah-oren':{hex:'#FF4500',name:'Merah-Jingga'},'oren-merah':{hex:'#FF4500',name:'Merah-Jingga'},
-  'merah-ungu':{hex:'#C71585',name:'Merah-Ungu'},'ungu-merah':{hex:'#C71585',name:'Merah-Ungu'},
-  'kuning-hijau':{hex:'#9ACD32',name:'Kuning-Hijau'},'hijau-kuning':{hex:'#9ACD32',name:'Kuning-Hijau'},
-  'kuning-oren':{hex:'#FFD700',name:'Kuning-Oren'},'oren-kuning':{hex:'#FFD700',name:'Kuning-Oren'},
-  'biru-hijau':{hex:'#008B8B',name:'Biru-Hijau'},'hijau-biru':{hex:'#008B8B',name:'Biru-Hijau'},
-  'biru-ungu':{hex:'#4B0082',name:'Biru-Ungu'},'ungu-biru':{hex:'#4B0082',name:'Biru-Ungu'},
+  'merah-oren':{hex:'#FF4500',name:'Merah Jingga'},'oren-merah':{hex:'#FF4500',name:'Merah Jingga'},
+  'merah-ungu':{hex:'#C71585',name:'Merah Ungu'},'ungu-merah':{hex:'#C71585',name:'Merah Ungu'},
+  'kuning-hijau':{hex:'#9ACD32',name:'Kuning Hijau'},'hijau-kuning':{hex:'#9ACD32',name:'Kuning Hijau'},
+  'kuning-oren':{hex:'#FFAA00',name:'Kuning Oren'},'oren-kuning':{hex:'#FFAA00',name:'Kuning Oren'},
+  'biru-hijau':{hex:'#008B8B',name:'Biru Hijau'},'hijau-biru':{hex:'#008B8B',name:'Biru Hijau'},
+  'biru-ungu':{hex:'#4B0082',name:'Biru Ungu'},'ungu-biru':{hex:'#4B0082',name:'Biru Ungu'},
 };
 const NAMED=[
-  {name:'Merah',hex:'#FF2D2D',r:255,g:45,b:45,cat:'Hangat',mix:'Warna primer. Merah+Biru=Ungu. Merah+Kuning=Oren.'},
-  {name:'Merah Tua',hex:'#8B0000',r:139,g:0,b:0,cat:'Hangat',mix:'Warna gelap. Campuran banyak merah dan sedikit hitam.'},
-  {name:'Oren',hex:'#FF8C00',r:255,g:140,b:0,cat:'Hangat',mix:'Warna sekunder. Hasil campuran Merah+Kuning.'},
-  {name:'Kuning',hex:'#FFD700',r:255,g:215,b:0,cat:'Hangat',mix:'Warna primer. Kuning+Merah=Oren. Kuning+Biru=Hijau.'},
-  {name:'Hijau',hex:'#22C55E',r:34,g:197,b:94,cat:'Sejuk',mix:'Warna sekunder. Hasil campuran Biru+Kuning.'},
-  {name:'Hijau Tua',hex:'#006400',r:0,g:100,b:0,cat:'Sejuk',mix:'Warna gelap. Campuran hijau dan sedikit hitam.'},
-  {name:'Hijau Limau',hex:'#32CD32',r:50,g:205,b:50,cat:'Sejuk',mix:'Campuran hijau cerah dan sedikit kuning.'},
-  {name:'Biru',hex:'#1A56FF',r:26,g:86,b:255,cat:'Sejuk',mix:'Warna primer. Biru+Merah=Ungu. Biru+Kuning=Hijau.'},
-  {name:'Biru Langit',hex:'#87CEEB',r:135,g:206,b:235,cat:'Sejuk',mix:'Campuran biru muda dan banyak putih.'},
-  {name:'Biru Tua',hex:'#00008B',r:0,g:0,b:139,cat:'Sejuk',mix:'Warna gelap. Campuran banyak biru dan sedikit hitam.'},
-  {name:'Ungu',hex:'#800080',r:128,g:0,b:128,cat:'Sejuk',mix:'Warna sekunder. Hasil campuran Merah+Biru.'},
-  {name:'Lavender',hex:'#E6E6FA',r:230,g:230,b:250,cat:'Sejuk',mix:'Campuran ungu muda dan banyak putih.'},
-  {name:'Merah-Ungu',hex:'#C71585',r:199,g:21,b:133,cat:'Hangat',mix:'Warna tertier. Hasil campuran Merah+Ungu.'},
-  {name:'Biru-Hijau',hex:'#008B8B',r:0,g:139,b:139,cat:'Sejuk',mix:'Warna tertier. Hasil campuran Biru+Hijau.'},
-  {name:'Biru-Ungu',hex:'#4B0082',r:75,g:0,b:130,cat:'Sejuk',mix:'Warna tertier. Hasil campuran Biru+Ungu.'},
-  {name:'Kuning-Hijau',hex:'#9ACD32',r:154,g:205,b:50,cat:'Sejuk',mix:'Warna tertier. Hasil campuran Kuning+Hijau.'},
-  {name:'Merah-Jingga',hex:'#FF4500',r:255,g:69,b:0,cat:'Hangat',mix:'Warna tertier. Hasil campuran Merah+Oren.'},
-  {name:'Putih',hex:'#FFFFFF',r:255,g:255,b:255,cat:'Neutral',mix:'Bukan warna sebenar. Campuran semua cahaya warna.'},
-  {name:'Hitam',hex:'#1A1A1A',r:26,g:26,b:26,cat:'Neutral',mix:'Bukan warna sebenar. Ketiadaan semua cahaya warna.'},
-  {name:'Kelabu',hex:'#808080',r:128,g:128,b:128,cat:'Neutral',mix:'Campuran hitam dan putih dalam jumlah sama.'},
-  {name:'Merah Muda',hex:'#FFC0CB',r:255,g:192,b:203,cat:'Hangat',mix:'Campuran merah dan banyak putih.'},
-  {name:'Coklat',hex:'#8B4513',r:139,g:69,b:19,cat:'Hangat',mix:'Campuran merah, kuning, dan sedikit biru.'},
-  {name:'Peach',hex:'#FFCBA4',r:255,g:203,b:164,cat:'Hangat',mix:'Campuran oren muda dan banyak putih.'},
-  {name:'Turquoise',hex:'#40E0D0',r:64,g:224,b:208,cat:'Sejuk',mix:'Campuran biru dan hijau.'},
-  {name:'Salmon',hex:'#FA8072',r:250,g:128,b:114,cat:'Hangat',mix:'Campuran merah muda dan oren muda.'},
-  {name:'Cyan',hex:'#00FFFF',r:0,g:255,b:255,cat:'Sejuk',mix:'Campuran biru dan hijau sama rata.'},
-  {name:'Magenta',hex:'#FF00FF',r:255,g:0,b:255,cat:'Hangat',mix:'Campuran merah dan biru muda yang terang.'},
-  {name:'Emas',hex:'#FFD700',r:255,g:215,b:0,cat:'Hangat',mix:'Campuran kuning pekat dan sedikit oren.'},
-  {name:'Krim',hex:'#FFFDD0',r:255,g:253,b:208,cat:'Neutral',mix:'Campuran putih dan sedikit kuning.'},
+  {name:'Merah',hex:'#FF2D2D',r:255,g:45,b:45,cat:'Hangat',mix:'Warna asas! Campur dengan Biru jadi Ungu. Campur dengan Kuning jadi Oren.'},
+  {name:'Merah Tua',hex:'#8B0000',r:139,g:0,b:0,cat:'Hangat',mix:'Merah yang gelap. Campur merah dengan sedikit hitam.'},
+  {name:'Oren',hex:'#FF8C00',r:255,g:140,b:0,cat:'Hangat',mix:'Warna campuran! Merah + Kuning = Oren. 🟠'},
+  {name:'Kuning',hex:'#FFD700',r:255,g:215,b:0,cat:'Hangat',mix:'Warna asas! Campur dengan Merah jadi Oren. Campur dengan Biru jadi Hijau.'},
+  {name:'Hijau',hex:'#22C55E',r:34,g:197,b:94,cat:'Sejuk',mix:'Warna campuran! Biru + Kuning = Hijau. 🟢'},
+  {name:'Hijau Tua',hex:'#006400',r:0,g:100,b:0,cat:'Sejuk',mix:'Hijau yang gelap. Campur hijau dengan sedikit hitam.'},
+  {name:'Hijau Muda',hex:'#32CD32',r:50,g:205,b:50,cat:'Sejuk',mix:'Hijau yang cerah. Campur hijau dengan sedikit kuning.'},
+  {name:'Biru',hex:'#1A56FF',r:26,g:86,b:255,cat:'Sejuk',mix:'Warna asas! Campur dengan Merah jadi Ungu. Campur dengan Kuning jadi Hijau.'},
+  {name:'Biru Langit',hex:'#87CEEB',r:135,g:206,b:235,cat:'Sejuk',mix:'Biru yang cerah. Campur biru dengan banyak putih.'},
+  {name:'Biru Tua',hex:'#00008B',r:0,g:0,b:139,cat:'Sejuk',mix:'Biru yang gelap. Campur biru dengan sedikit hitam.'},
+  {name:'Ungu',hex:'#800080',r:128,g:0,b:128,cat:'Sejuk',mix:'Warna campuran! Merah + Biru = Ungu. 🟣'},
+  {name:'Ungu Muda',hex:'#E6E6FA',r:230,g:230,b:250,cat:'Sejuk',mix:'Ungu yang sangat cerah. Campur ungu dengan banyak putih.'},
+  {name:'Merah Ungu',hex:'#C71585',r:199,g:21,b:133,cat:'Hangat',mix:'Warna campuran! Merah + Ungu = Merah Ungu.'},
+  {name:'Biru Hijau',hex:'#008B8B',r:0,g:139,b:139,cat:'Sejuk',mix:'Warna campuran! Biru + Hijau = Biru Hijau.'},
+  {name:'Biru Ungu',hex:'#4B0082',r:75,g:0,b:130,cat:'Sejuk',mix:'Warna campuran! Biru + Ungu = Biru Ungu.'},
+  {name:'Kuning Hijau',hex:'#9ACD32',r:154,g:205,b:50,cat:'Sejuk',mix:'Warna campuran! Kuning + Hijau = Kuning Hijau.'},
+  {name:'Merah Jingga',hex:'#FF4500',r:255,g:69,b:0,cat:'Hangat',mix:'Warna campuran! Merah + Oren = Merah Jingga.'},
+  {name:'Putih',hex:'#FFFFFF',r:255,g:255,b:255,cat:'Neutral',mix:'Warna yang paling cerah! Ia bukan warna asas.'},
+  {name:'Hitam',hex:'#1A1A1A',r:26,g:26,b:26,cat:'Neutral',mix:'Warna yang paling gelap! Ia bukan warna asas.'},
+  {name:'Kelabu',hex:'#808080',r:128,g:128,b:128,cat:'Neutral',mix:'Campur hitam dan putih sama banyak.'},
+  {name:'Merah Jambu',hex:'#FFC0CB',r:255,g:192,b:203,cat:'Hangat',mix:'Campur merah dengan banyak putih.'},
+  {name:'Coklat',hex:'#8B4513',r:139,g:69,b:19,cat:'Hangat',mix:'Campur merah, kuning, dan sedikit biru.'},
+  {name:'Oren Muda',hex:'#FFCBA4',r:255,g:203,b:164,cat:'Hangat',mix:'Campur oren dengan banyak putih.'},
+  {name:'Biru Kehijauan',hex:'#40E0D0',r:64,g:224,b:208,cat:'Sejuk',mix:'Campur biru dengan hijau sama banyak.'},
+  {name:'Merah Jambu Oren',hex:'#FA8072',r:250,g:128,b:114,cat:'Hangat',mix:'Campur merah jambu dengan sedikit oren.'},
+  {name:'Biru Cerah',hex:'#00FFFF',r:0,g:255,b:255,cat:'Sejuk',mix:'Campur biru dan hijau sama banyak. Sangat cerah!'},
+  {name:'Merah Terang',hex:'#FF00FF',r:255,g:0,b:255,cat:'Hangat',mix:'Campur merah dengan biru muda. Warna yang sangat terang!'},
+  {name:'Kuning Emas',hex:'#FFD700',r:255,g:215,b:0,cat:'Hangat',mix:'Campuran kuning yang pekat. Warna seperti emas!'},
+  {name:'Putih Kekuningan',hex:'#FFFDD0',r:255,g:253,b:208,cat:'Neutral',mix:'Campur putih dengan sedikit kuning.'},
 ];
 const LEVELS=[{name:'Pemula Warna',ico:'🌱',xp:10},{name:'Pelajar Warna',ico:'🎨',xp:20},{name:'Artis Muda',ico:'🖌️',xp:40},{name:'Pakar Warna',ico:'⭐',xp:80},{name:'Maestro Warna',ico:'🏆',xp:999}];
 
@@ -542,15 +536,15 @@ async function lensActivate() {
     lStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
     const v=document.getElementById('lens-video'); v.srcObject=lStream;
     v.style.display='block'; document.getElementById('lens-canvas').style.display='none';
-    const btn=document.getElementById('lensActBtn'); btn.textContent='⏹ Hentikan Kamera'; btn.onclick=lensStop;
+    const btn=document.getElementById('lensActBtn'); btn.textContent='⏹ Tutup Kamera'; btn.onclick=lensStop;
     v.onloadedmetadata=()=>{v.play();lensCamLoop();};
-  }catch(_){ toast('Kamera tidak tersedia. Sila muat naik imej.'); }
+  }catch(_){ toast('Kamera tidak boleh dibuka. Cuba pilih gambar! 📷'); }
 }
 function lensStop() {
   lStream?.getTracks().forEach(t=>t.stop()); lStream=null;
   document.getElementById('lens-video').style.display='none';
   document.getElementById('lens-canvas').style.display='block';
-  const btn=document.getElementById('lensActBtn'); btn.textContent='📷 Aktifkan Kamera'; btn.onclick=lensActivate;
+  const btn=document.getElementById('lensActBtn'); btn.textContent='📷 Buka Kamera'; btn.onclick=lensActivate;
 }
 function lensCamLoop() {
   const v=document.getElementById('lens-video'),cv=document.getElementById('lens-canvas');
@@ -579,7 +573,7 @@ let mTab='sekunder',mSel=[],mDist=0,mDone=false,mDrag=false,mLast=null,mBlend=nu
 
 function mixSetTab(t) {
   mTab=t; document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('on',i===(t==='sekunder'?0:1)));
-  document.getElementById('mixTitle').textContent=t==='sekunder'?'Campuran Warna Sekunder':'Campuran Warna Tertier';
+  document.getElementById('mixTitle').textContent=t==='sekunder'?'🎨 Pilih 2 warna primer untuk dicampurkan!':'🔵 Pilih 1 warna primer + 1 warna campuran!';
   mixReset();
 }
 function mixReset() {
@@ -635,15 +629,15 @@ function onTube(c) {
   if(mDone)return;
   const idx=mSel.findIndex(x=>x.id===c.id);
   if(idx>=0){mSel.splice(idx,1);renderTubes();document.getElementById('bowlWrap').style.display='none';renderMixEmpty();return;}
-  if(mSel.length>=2){toast('Sila pilih 2 warna sahaja!');return;}
+  if(mSel.length>=2){toast('Pilih 2 warna sahaja! 🎨');return;}
   mSel.push(c); renderTubes(); renderMixEmpty();
   if(mSel.length===2) {
     const key=`${mSel[0].id}-${mSel[1].id}`;
     let blend=mTab==='sekunder'?SEC[key]:null;
     if(mTab==='tertier'){
       const ps=mSel.filter(x=>x.type==='primer').length,ss=mSel.filter(x=>x.type==='sekunder').length;
-      if(ps!==1||ss!==1){toast('Gabungan tidak sah untuk warna tertier!');mSel=[];renderTubes();renderMixEmpty();return;}
-      blend=TER[key]; if(!blend){toast('Gabungan tidak sah!');mSel=[];renderTubes();renderMixEmpty();return;}
+      if(ps!==1||ss!==1){toast('Campuran ini tidak sesuai! Cuba pilih 1 warna asas + 1 warna campuran.');mSel=[];renderTubes();renderMixEmpty();return;}
+      blend=TER[key]; if(!blend){toast('Campuran ini tidak sesuai! Cuba yang lain. 😊');mSel=[];renderTubes();renderMixEmpty();return;}
     }
     mBlend=blend?{...blend,typeDesc:mTab==='sekunder'?'Warna Sekunder':'Warna Tertier'}:null;
     showBowl();
@@ -676,7 +670,7 @@ function setupBowl() {
 }
 function updateBowl(prog) {
   document.getElementById('bowlRing').setAttribute('stroke-dashoffset',666*(1-prog));
-  const hints=['Gaul warna di sini!','Terus gaul...','Warna bercampur...','Hampir siap!','Selesai!'];
+  const hints=['Gerakkan jari di dalam mangkuk! 🌀','Terus gaul...! 🌀','Warna mula bercampur! ✨','Hampir siap! 🎉','Selesai! 🥳'];
   document.getElementById('bowlHint').textContent=hints[Math.min(Math.floor(prog*5),4)];
   const segs=Math.max(2,Math.round(2+prog*14));
   const parts=Array.from({length:segs},(_,i)=>i%2===0?mSel[0].hex:mSel[1].hex);
@@ -692,16 +686,16 @@ function showMixResult() {
   document.getElementById('resultType').textContent=mBlend.typeDesc;
   document.getElementById('resultName').textContent=mBlend.name;
   document.getElementById('resultCaption').innerHTML=
-    `<span style="color:${mSel[0].hex};text-shadow:0 0 10px ${mSel[0].hex}">${mSel[0].name}</span><span style="color:var(--dim)"> campur </span>`+
-    `<span style="color:${mSel[1].hex};text-shadow:0 0 10px ${mSel[1].hex}">${mSel[1].name}</span><span style="color:var(--dim)"> menghasilkan </span>`+
-    `<span style="color:${mBlend.hex};text-shadow:0 0 10px ${mBlend.hex}">${mBlend.name}</span>`;
+    `<span style="color:${mSel[0].hex};text-shadow:0 0 10px ${mSel[0].hex}">${mSel[0].name}</span><span style="color:var(--dim)"> + </span>`+
+    `<span style="color:${mSel[1].hex};text-shadow:0 0 10px ${mSel[1].hex}">${mSel[1].name}</span><span style="color:var(--dim)"> = </span>`+
+    `<span style="color:${mBlend.hex};text-shadow:0 0 10px ${mBlend.hex};font-size:16px">${mBlend.name}! 🎉</span>`;
   document.getElementById('mixResult').classList.add('vis');
   learnColor(mBlend.hex,mBlend.name);
 }
 function renderMixEmpty() {
   const e=document.getElementById('mixEmpty'),e1=document.getElementById('ec1'),e2=document.getElementById('ec2'),et=document.getElementById('emptyTxt'),cb=document.getElementById('clearBtn');
-  if(mSel.length===0){e1.style.background='transparent';e2.style.background='transparent';et.textContent='Pilih 2 tiub cat';cb.style.display='none';}
-  else if(mSel.length===1){e1.style.background=mSel[0].hex;e2.style.background='transparent';et.textContent='Pilih 1 lagi';cb.style.display='inline';}
+  if(mSel.length===0){e1.style.background='transparent';e2.style.background='transparent';et.textContent='👆 Pilih 2 warna cat';cb.style.display='none';}
+  else if(mSel.length===1){e1.style.background=mSel[0].hex;e2.style.background='transparent';et.textContent='Pilih 1 lagi! 👇';cb.style.display='inline';}
   e.style.display=mSel.length===2?'none':'flex';
 }
 
@@ -716,15 +710,15 @@ function renderSuggest() {
   document.getElementById('sugBaseName').textContent=n.name;
   const [h,s,l]=h2hsl(hex);
   const harms=[
-    {hex:hsl2h(h+180,s,l),lbl:'Pelengkap (180°)',tip:'Warna bertentangan. Kontras tinggi dan menarik perhatian.'},
-    {hex:hsl2h(h+30,s,l),lbl:'Analog 1 (+30°)',tip:'Warna bersebelahan. Serasi dan harmoni pada roda warna.'},
-    {hex:hsl2h(h-30,s,l),lbl:'Analog 2 (-30°)',tip:'Warna bersebelahan. Lembut dan selesa pada pandangan.'},
-    {hex:hsl2h(h+120,s,l),lbl:'Triadik (+120°)',tip:'Tiga warna sama jarak. Seimbang dan penuh tenaga.'},
-    {hex:hsl2h(h+240,s,l),lbl:'Triadik (+240°)',tip:'Melengkapi set triadik. Dinamik dan hidup.'},
+    {hex:hsl2h(h+180,s,l),lbl:'⚡ Warna Bertentangan',tip:'Warna yang paling berbeza! Bila dipakai bersama, nampak sangat menarik.'},
+    {hex:hsl2h(h+30,s,l),lbl:'🌿 Warna Jiran (+30°)',tip:'Warna yang hampir sama. Kelihatan lembut dan serasi.'},
+    {hex:hsl2h(h-30,s,l),lbl:'🌿 Warna Jiran (-30°)',tip:'Warna yang hampir sama. Cantik dan tidak mencolok mata.'},
+    {hex:hsl2h(h+120,s,l),lbl:'🔺 Warna Segitiga 1',tip:'Tiga warna yang sama jarak. Kelihatan seimbang dan ceria!'},
+    {hex:hsl2h(h+240,s,l),lbl:'🔺 Warna Segitiga 2',tip:'Melengkapkan set tiga warna tadi. Sangat meriah dipakai bersama!'},
   ];
   const g2=document.getElementById('sugGrid'); g2.innerHTML='';
   const base=document.createElement('div'); base.className='sug-card'; base.style.gridColumn='1/-1';
-  base.innerHTML=`<div class="sug-swatch-row"><div class="sug-swatch" style="background:${hex};width:52px;height:52px"></div><div><div class="sug-harm">Warna Anda</div><div class="sug-cname">${n.name}</div><div class="sug-hex">${hex.toUpperCase()}</div></div></div><div class="sug-tip">${n.mix}</div>`;
+  base.innerHTML=`<div class="sug-swatch-row"><div class="sug-swatch" style="background:${hex};width:52px;height:52px"></div><div><div class="sug-harm">🎨 Warna Kamu</div><div class="sug-cname">${n.name}</div><div class="sug-hex">${hex.toUpperCase()}</div></div></div><div class="sug-tip">${n.mix}</div>`;
   g2.appendChild(base);
   harms.forEach(h2=>{const n2=nearest(...Object.values(h2r(h2.hex)));const card=document.createElement('div');card.className='sug-card';card.innerHTML=`<div class="sug-swatch-row"><div class="sug-swatch" style="background:${h2.hex}"></div><div><div class="sug-harm">${h2.lbl}</div><div class="sug-cname">${n2.name}</div><div class="sug-hex">${h2.hex.toUpperCase()}</div></div></div><div class="sug-tip">${h2.tip}</div>`;g2.appendChild(card);});
 }
@@ -736,12 +730,12 @@ function initLab() {
   renderLab();
 }
 function labAdd() {
-  if(labWells.length>=5){toast('Maksimum 5 warna!');return;}
+  if(labWells.length>=5){toast('Dah cukup! Maksimum 5 warna. 😊');return;}
   labWells.push({hex:'#'+Math.floor(Math.random()*0xFFFFFF).toString(16).padStart(6,'0'),id:Date.now()});
   renderLab();
 }
 function labRemove(id) {
-  if(labWells.length<=1){toast('Sekurang-kurangnya 1 warna!');return;}
+  if(labWells.length<=1){toast('Mesti ada sekurang-kurangnya 1 warna! 🎨');return;}
   labWells=labWells.filter(w=>w.id!==id); renderLab();
 }
 function renderLab() {
@@ -767,7 +761,7 @@ function labResult() {
   const orb=document.getElementById('labOrb'); orb.style.background=mixed; orb.style.boxShadow=`0 0 40px ${mixed}55`;
   document.getElementById('labRName').textContent=n.name;
   document.getElementById('labHex').textContent=mixed.toUpperCase();
-  document.getElementById('labInfo').textContent=hexes.length>=2?`Campuran ${hexes.length} warna menghasilkan ${n.name}. ${n.mix}`:'Tambah sekurang-kurangnya 2 warna untuk melihat hasil campuran.';
+  document.getElementById('labInfo').textContent=hexes.length>=2?`${hexes.length} warna dicampur = ${n.name}! ✨ ${n.mix}`:'Tambah 2 warna atau lebih untuk lihat hasil campuran! 🌈';
 }
 
 /* ══════════════ PROGRESS ══════════════ */
@@ -779,18 +773,18 @@ function renderProg() {
   document.getElementById('pLvlNum').textContent=lvn;
   document.getElementById('pLvlName').textContent=lv.name;
   document.getElementById('pLvlIco').textContent=lv.ico;
-  document.getElementById('pXp').textContent=`${xp-prev} / ${next-prev} xp`;
+  document.getElementById('pXp').textContent=`${xp-prev} / ${next-prev} mata`;
   document.getElementById('pBar').style.width=pct+'%';
   document.getElementById('sCols').textContent=p.colors.length;
   document.getElementById('sMix').textContent=p.mixCount;
   document.getElementById('sScore').textContent=xp;
   const lg=document.getElementById('learnedGrid');
   lg.innerHTML=p.colors.length===0
-    ?'<div style="color:var(--dim);font-size:13px">Belum ada warna dipelajari. Mulakan dengan Smart Mix atau Lens!</div>'
+    ?'<div style="color:var(--dim);font-size:13px;line-height:1.6">Belum ada warna! 🌈<br>Cuba guna Campuran Warna atau Kesan Warna untuk mula belajar.</div>'
     :p.colors.map(c=>`<div class="learned-chip"><div class="ldot" style="background:${c.hex}"></div>${c.name}</div>`).join('');
 }
 function progReset() {
-  if(confirm('Adakah anda pasti mahu menetapkan semula semua kemajuan?')){sProg({});renderProg();updateHomeLevel();toast('Kemajuan telah ditetapkan semula.');}
+  if(confirm('Padam semua rekod dan warna yang dipelajari? Ini tidak boleh dibatalkan! 😢')){sProg({});renderProg();updateHomeLevel();toast('Rekod sudah dipadam. Semangat belajar semula! 💪');}
 }
 
 /* ══════════════ INIT ══════════════ */
