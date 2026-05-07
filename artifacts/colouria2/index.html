@@ -30,6 +30,11 @@
     .ptcl { position:absolute; border-radius:50%; filter:blur(1px); animation:rise linear infinite; }
     @keyframes rise { 0%{transform:translateY(0) scale(.5);opacity:0} 15%{opacity:.7} 85%{opacity:.7} 100%{transform:translateY(-110vh) scale(.3);opacity:0} }
 
+    /* ── Language Toggle ── */
+    #langToggle { position:fixed; top:12px; right:14px; z-index:1000; display:flex; align-items:center; gap:3px; background:rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.15); border-radius:50px; padding:4px; backdrop-filter:blur(12px); }
+    .lang-btn { padding:5px 10px; border-radius:50px; font-weight:800; font-size:11px; cursor:pointer; border:none; color:rgba(255,255,255,.6); background:transparent; transition:all .2s; font-family:inherit; letter-spacing:.3px; }
+    .lang-btn.active { background:linear-gradient(135deg,var(--blue),var(--purple)); color:#fff; box-shadow:0 2px 10px rgba(147,51,234,.4); }
+
     /* ── Header ── */
     .hdr { display:flex; align-items:center; gap:12px; padding:16px 20px 12px; background:rgba(0,0,0,.25); backdrop-filter:blur(14px); border-bottom:1px solid var(--card-b); position:sticky; top:0; z-index:10; flex-shrink:0; }
     .back-btn { width:38px; height:38px; border-radius:12px; background:var(--card); border:1px solid var(--card-b); color:#fff; font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background .2s; }
@@ -176,44 +181,50 @@
 <body>
 <div id="bgWrap"></div>
 
+<!-- ══ LANGUAGE TOGGLE ══ -->
+<div id="langToggle">
+  <button class="lang-btn active" onclick="setLanguage('bm')" id="btnBM">🇲🇾 BM</button>
+  <button class="lang-btn" onclick="setLanguage('en')" id="btnEN">🇬🇧 EN</button>
+</div>
+
 <!-- ══════════ HOME ══════════ -->
 <div id="screen-home" class="screen active">
   <div class="home-hero">
     <div class="home-logo" id="homeLogo"></div>
     <div class="home-ver">VERSI 2.0</div>
-    <div class="home-sub">Belajar Warna Dengan Seronok</div>
-    <div class="home-badge">⭐ <span id="homeLvlTxt">Pemula - Tahap 1</span></div>
+    <div class="home-sub" data-i18n="home.sub"></div>
+    <div class="home-badge">⭐ <span id="homeLvlTxt"></span></div>
   </div>
   <div class="home-grid">
     <div class="hcard" onclick="go('lens')" style="border-color:rgba(255,215,0,.3)">
       <div class="hcard-ico">🔍</div>
-      <div><div class="hcard-name">Kesan Warna</div><div class="hcard-desc">Teka warna dari gambar atau kamera</div></div>
-      <div class="hcard-pill" style="background:rgba(255,215,0,.15);color:#FFD700">KAMERA</div>
+      <div><div class="hcard-name" data-i18n="nav.lens"></div><div class="hcard-desc" data-i18n="nav.lens.desc"></div></div>
+      <div class="hcard-pill" style="background:rgba(255,215,0,.15);color:#FFD700" data-i18n="pill.camera"></div>
     </div>
     <div class="hcard" onclick="go('mix')" style="border-color:rgba(147,51,234,.3)">
       <div class="hcard-ico">🎨</div>
-      <div><div class="hcard-name">Campuran Warna</div><div class="hcard-desc">Pilih 2 warna dan gaul sama!</div></div>
-      <div class="hcard-pill" style="background:rgba(147,51,234,.15);color:#9333EA">SERONOK</div>
+      <div><div class="hcard-name" data-i18n="nav.mix"></div><div class="hcard-desc" data-i18n="nav.mix.desc"></div></div>
+      <div class="hcard-pill" style="background:rgba(147,51,234,.15);color:#9333EA" data-i18n="pill.fun"></div>
     </div>
     <div class="hcard" onclick="go('suggest')" style="border-color:rgba(34,197,94,.3)">
       <div class="hcard-ico">💡</div>
-      <div><div class="hcard-name">Padanan Warna</div><div class="hcard-desc">Lihat warna yang cantik dipasangkan</div></div>
-      <div class="hcard-pill" style="background:rgba(34,197,94,.15);color:#22C55E">CADANGAN</div>
+      <div><div class="hcard-name" data-i18n="nav.suggest"></div><div class="hcard-desc" data-i18n="nav.suggest.desc"></div></div>
+      <div class="hcard-pill" style="background:rgba(34,197,94,.15);color:#22C55E" data-i18n="pill.suggest"></div>
     </div>
     <div class="hcard" onclick="go('game')" style="border-color:rgba(255,45,45,.3)">
       <div class="hcard-ico">🎮</div>
-      <div><div class="hcard-name">Kuiz Warna</div><div class="hcard-desc">Cuba teka warna dengan betul!</div></div>
-      <div class="hcard-pill" style="background:rgba(255,45,45,.15);color:#FF2D2D">SEGERA</div>
+      <div><div class="hcard-name" data-i18n="nav.game"></div><div class="hcard-desc" data-i18n="nav.game.desc"></div></div>
+      <div class="hcard-pill" style="background:rgba(255,45,45,.15);color:#FF2D2D" data-i18n="pill.soon"></div>
     </div>
     <div class="hcard" onclick="go('lab')" style="border-color:rgba(26,86,255,.3)">
       <div class="hcard-ico">🧪</div>
-      <div><div class="hcard-name">Makmal Warna</div><div class="hcard-desc">Campur warna sesuka hati!</div></div>
-      <div class="hcard-pill" style="background:rgba(26,86,255,.15);color:#1A56FF">BEBAS</div>
+      <div><div class="hcard-name" data-i18n="nav.lab"></div><div class="hcard-desc" data-i18n="nav.lab.desc"></div></div>
+      <div class="hcard-pill" style="background:rgba(26,86,255,.15);color:#1A56FF" data-i18n="pill.free"></div>
     </div>
     <div class="hcard" onclick="go('progress')" style="border-color:rgba(255,140,0,.3)">
       <div class="hcard-ico">📊</div>
-      <div><div class="hcard-name">Rekod Saya</div><div class="hcard-desc">Tengok berapa warna dah belajar!</div></div>
-      <div class="hcard-pill" style="background:rgba(255,140,0,.15);color:#FF8C00">REKOD</div>
+      <div><div class="hcard-name" data-i18n="nav.progress"></div><div class="hcard-desc" data-i18n="nav.progress.desc"></div></div>
+      <div class="hcard-pill" style="background:rgba(255,140,0,.15);color:#FF8C00" data-i18n="pill.record"></div>
     </div>
   </div>
 </div>
@@ -222,7 +233,7 @@
 <div id="screen-lens" class="screen">
   <div class="hdr">
     <button class="back-btn" onclick="go('home')">←</button>
-    <span class="hdr-title">🔍 Kesan Warna</span>
+    <span class="hdr-title" data-i18n="lens.title"></span>
   </div>
   <div class="lens-view" id="lensView">
     <video id="lens-video" autoplay playsinline muted></video>
@@ -231,11 +242,11 @@
     <div class="lens-ring"></div>
   </div>
   <div class="lens-btn-row">
-    <button class="btn" id="lensActBtn" onclick="lensActivate()" style="flex:1">📷 Buka Kamera</button>
-    <button class="btn btn-ghost" onclick="document.getElementById('lensFile').click()" style="flex:1">🖼️ Pilih Gambar</button>
+    <button class="btn" id="lensActBtn" onclick="lensActivate()" style="flex:1" data-i18n="lens.btn.open"></button>
+    <button class="btn btn-ghost" onclick="document.getElementById('lensFile').click()" style="flex:1" data-i18n="lens.btn.upload"></button>
     <input type="file" id="lensFile" accept="image/*" style="display:none" onchange="lensUpload(event)">
   </div>
-  <div class="lens-hint">👆 Tekan pada gambar untuk tahu nama warnanya · Atau pilih warna di bawah</div>
+  <div class="lens-hint" data-i18n="lens.hint"></div>
   <div class="preset-row" id="presetRow"></div>
   <div class="lens-panel card" id="lensPanel" style="background:var(--card);border:1px solid var(--card-b);border-radius:16px;padding:14px">
     <div class="lens-swatch-row">
@@ -243,9 +254,9 @@
       <div><div class="lens-name" id="lensName">-</div><div class="lens-cat" id="lensCat">-</div></div>
     </div>
     <div class="lens-grid">
-      <div class="lens-item"><div class="lens-lbl">Jenis Warna</div><div class="lens-val" id="lensKat">-</div></div>
-      <div class="lens-item"><div class="lens-lbl">Kod Warna</div><div class="lens-val" id="lensHexVal" style="font-family:monospace">-</div></div>
-      <div class="lens-item" style="grid-column:1/-1"><div class="lens-lbl">Cara Campuran</div><div class="lens-val" id="lensMix" style="font-size:12px;font-weight:600;line-height:1.5">-</div></div>
+      <div class="lens-item"><div class="lens-lbl" data-i18n="lens.lbl.type"></div><div class="lens-val" id="lensKat">-</div></div>
+      <div class="lens-item"><div class="lens-lbl" data-i18n="lens.lbl.code"></div><div class="lens-val" id="lensHexVal" style="font-family:monospace">-</div></div>
+      <div class="lens-item" style="grid-column:1/-1"><div class="lens-lbl" data-i18n="lens.lbl.mix"></div><div class="lens-val" id="lensMix" style="font-size:12px;font-weight:600;line-height:1.5">-</div></div>
     </div>
   </div>
 </div>
@@ -254,22 +265,22 @@
 <div id="screen-mix" class="screen">
   <div class="hdr">
     <button class="back-btn" onclick="go('home')">←</button>
-    <span class="hdr-title">🎨 Campuran Warna</span>
+    <span class="hdr-title" data-i18n="mix.title"></span>
   </div>
   <div style="padding:12px 14px 0">
     <div class="tabs" id="mixTabs">
-      <button class="tab on" onclick="mixSetTab('sekunder')">🟢 Warna Sekunder</button>
-      <button class="tab" onclick="mixSetTab('tertier')">🔵 Warna Tertier</button>
+      <button class="tab on" onclick="mixSetTab('sekunder')" data-i18n="mix.tab.sec"></button>
+      <button class="tab" onclick="mixSetTab('tertier')" data-i18n="mix.tab.ter"></button>
     </div>
   </div>
-  <div style="padding:10px 14px 0;font-size:13px;font-weight:800;color:rgba(255,255,255,.7);display:flex;align-items:center;gap:6px">
-    <span id="mixTitle">🎨 Pilih 2 warna primer untuk dicampurkan!</span>
+  <div style="padding:10px 14px 0;font-size:13px;font-weight:800;color:rgba(255,255,255,.7)">
+    <span id="mixTitle"></span>
   </div>
   <div class="mix-tubes" id="mixTubes"></div>
   <div class="bowl-wrap" id="bowlWrap" style="display:none">
     <div class="bowl-hint-row">
       <div class="bowl-dot" id="bd1"></div>
-      <span>Gaul warna ini! 🌀</span>
+      <span data-i18n="mix.bowl.stir"></span>
       <div class="bowl-dot" id="bd2"></div>
     </div>
     <div class="bowl-outer" style="width:200px;height:200px">
@@ -285,7 +296,7 @@
         </div>
       </div>
     </div>
-    <div id="bowlHint">Gerakkan jari di dalam mangkuk! 🌀</div>
+    <div id="bowlHint"></div>
   </div>
   <div class="mix-result" id="mixResult">
     <div class="result-orb" id="resultOrb">
@@ -293,15 +304,15 @@
       <div class="result-name" id="resultName"></div>
     </div>
     <div class="result-caption" id="resultCaption"></div>
-    <button class="btn" onclick="mixReset()">↺ Cuba Lagi</button>
+    <button class="btn" onclick="mixReset()" data-i18n="mix.btn.again"></button>
   </div>
   <div class="empty-hint" id="mixEmpty">
     <div class="empty-circles">
       <div class="empty-c" id="ec1"></div>
       <div class="empty-c" id="ec2"></div>
-      <span style="color:var(--dim);font-size:13px;font-weight:700" id="emptyTxt">👆 Pilih 2 warna cat</span>
+      <span style="color:var(--dim);font-size:13px;font-weight:700" id="emptyTxt"></span>
     </div>
-    <button onclick="mixReset()" style="background:none;border:none;color:var(--dim);font-size:11px;font-weight:700;cursor:pointer;display:none" id="clearBtn">Buang pilihan</button>
+    <button onclick="mixReset()" style="background:none;border:none;color:var(--dim);font-size:11px;font-weight:700;cursor:pointer;display:none" id="clearBtn" data-i18n="mix.btn.clear"></button>
   </div>
 </div>
 
@@ -309,15 +320,15 @@
 <div id="screen-suggest" class="screen">
   <div class="hdr">
     <button class="back-btn" onclick="go('home')">←</button>
-    <span class="hdr-title">💡 Padanan Warna</span>
+    <span class="hdr-title" data-i18n="sug.title"></span>
   </div>
   <div class="sug-top">
     <div class="sug-picker-row">
       <input type="color" id="sug-color" value="#FF2D2D">
-      <div><div class="sug-info-lbl">Pilih Warna Kamu</div><div class="sug-info-name" id="sugBaseName">Merah</div></div>
+      <div><div class="sug-info-lbl" data-i18n="sug.pick.lbl"></div><div class="sug-info-name" id="sugBaseName">Merah</div></div>
     </div>
   </div>
-  <div style="padding:0 14px 8px;font-size:12px;font-weight:700;color:var(--dim)">✨ Warna yang cantik dipasangkan bersama:</div>
+  <div style="padding:0 14px 8px;font-size:12px;font-weight:700;color:var(--dim)" data-i18n="sug.subheader"></div>
   <div class="sug-grid" id="sugGrid"></div>
 </div>
 
@@ -325,13 +336,13 @@
 <div id="screen-game" class="screen">
   <div class="hdr">
     <button class="back-btn" onclick="go('home')">←</button>
-    <span class="hdr-title">🎮 Kuiz Warna</span>
+    <span class="hdr-title" data-i18n="game.title"></span>
   </div>
   <div class="game-empty">
     <div class="game-icon">🚧</div>
-    <div style="font-size:20px;font-weight:900;opacity:.6">Sedang Dibina!</div>
-    <div style="font-size:14px;color:var(--dim);text-align:center;line-height:1.8">Kuiz warna yang seronoklagi menarik<br>akan hadir tidak lama lagi! 🌈</div>
-    <button class="btn" onclick="go('home')">← Balik ke Menu</button>
+    <div style="font-size:20px;font-weight:900;opacity:.6" data-i18n="game.soon"></div>
+    <div style="font-size:14px;color:var(--dim);text-align:center;line-height:1.8" data-i18n="game.desc"></div>
+    <button class="btn" onclick="go('home')" data-i18n="game.btn.back"></button>
   </div>
 </div>
 
@@ -339,101 +350,365 @@
 <div id="screen-lab" class="screen">
   <div class="hdr">
     <button class="back-btn" onclick="go('home')">←</button>
-    <span class="hdr-title">🧪 Makmal Warna</span>
+    <span class="hdr-title" data-i18n="lab.title"></span>
   </div>
-  <div style="padding:10px 14px 0;font-size:13px;font-weight:700;color:var(--dim)">Tekan bulatan warna untuk tukar warna. Campur sesuka hati! 🎨</div>
+  <div style="padding:10px 14px 0;font-size:13px;font-weight:700;color:var(--dim)" data-i18n="lab.hint"></div>
   <div class="lab-wells" id="labWells"></div>
-  <div class="lab-add"><button class="btn btn-ghost" onclick="labAdd()" id="labAddBtn" style="font-size:13px;padding:10px 18px">➕ Tambah Warna</button></div>
+  <div class="lab-add"><button class="btn btn-ghost" onclick="labAdd()" id="labAddBtn" style="font-size:13px;padding:10px 18px" data-i18n="lab.btn.add"></button></div>
   <div class="lab-result-wrap">
     <div class="lab-result-orb" id="labOrb" style="background:#808080;box-shadow:0 0 40px #80808066">
-      <div class="lab-rlbl">Hasil Campuran</div>
+      <div class="lab-rlbl" data-i18n="lab.result.lbl"></div>
       <div class="lab-rname" id="labRName">-</div>
     </div>
     <div class="lab-hex" id="labHex">#------</div>
   </div>
-  <div class="lab-info"><div style="font-size:13px;color:var(--dim);font-weight:600;line-height:1.6" id="labInfo">Tambah 2 warna atau lebih untuk lihat hasil campuran! 🌈</div></div>
+  <div class="lab-info"><div style="font-size:13px;color:var(--dim);font-weight:600;line-height:1.6" id="labInfo" data-i18n="lab.info.empty"></div></div>
 </div>
 
 <!-- ══════════ PROGRESS ══════════ -->
 <div id="screen-progress" class="screen">
   <div class="hdr">
     <button class="back-btn" onclick="go('home')">←</button>
-    <span class="hdr-title">📊 Rekod Saya</span>
+    <span class="hdr-title" data-i18n="prog.title"></span>
   </div>
   <div class="prog-lvl">
     <div class="prog-lvl-row">
-      <div><div class="prog-lbl">Tahap Kamu</div><div class="prog-num" id="pLvlNum">1</div><div class="prog-name" id="pLvlName">Pemula Warna</div></div>
+      <div><div class="prog-lbl" data-i18n="prog.lbl.level"></div><div class="prog-num" id="pLvlNum">1</div><div class="prog-name" id="pLvlName"></div></div>
       <div style="font-size:52px" id="pLvlIco">🌱</div>
     </div>
     <div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--dim);margin-bottom:5px"><span>Kemajuan kamu</span><span id="pXp">0 / 10 mata</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--dim);margin-bottom:5px"><span data-i18n="prog.lbl.progress"></span><span id="pXp">0 / 10</span></div>
       <div class="prog-bar-wrap"><div class="prog-bar" id="pBar" style="width:0%"></div></div>
     </div>
   </div>
   <div class="prog-stats">
-    <div class="stat-c"><div class="stat-n" id="sCols">0</div><div class="stat-l">Warna Belajar</div></div>
-    <div class="stat-c"><div class="stat-n" id="sMix">0</div><div class="stat-l">Kali Gaul</div></div>
-    <div class="stat-c"><div class="stat-n" id="sScore">0</div><div class="stat-l">Mata</div></div>
+    <div class="stat-c"><div class="stat-n" id="sCols">0</div><div class="stat-l" data-i18n="prog.stat.colors"></div></div>
+    <div class="stat-c"><div class="stat-n" id="sMix">0</div><div class="stat-l" data-i18n="prog.stat.mixes"></div></div>
+    <div class="stat-c"><div class="stat-n" id="sScore">0</div><div class="stat-l" data-i18n="prog.stat.points"></div></div>
   </div>
-  <div class="prog-sec">🎨 Warna yang Sudah Belajar</div>
+  <div class="prog-sec" data-i18n="prog.learned.title"></div>
   <div class="learned-grid" id="learnedGrid"></div>
-  <div class="prog-reset"><button class="btn btn-ghost" onclick="progReset()" style="font-size:12px;padding:9px 18px">🗑️ Mula Semula</button></div>
+  <div class="prog-reset"><button class="btn btn-ghost" onclick="progReset()" style="font-size:12px;padding:9px 18px" data-i18n="prog.btn.reset"></button></div>
 </div>
 
 <script>
-/* ── DATA ── */
+/* ═══════════════════════════════════════════════
+   LANGUAGE SYSTEM
+═══════════════════════════════════════════════ */
+let curLang = localStorage.getItem('c2_lang') || 'bm';
+
+const T = {
+  bm: {
+    'home.sub': 'Belajar Warna Dengan Seronok',
+    'home.level.prefix': 'Tahap',
+    'nav.lens': 'Kesan Warna',        'nav.lens.desc': 'Teka warna dari gambar atau kamera',
+    'nav.mix': 'Campuran Warna',      'nav.mix.desc': 'Pilih 2 warna dan gaul sama!',
+    'nav.suggest': 'Padanan Warna',   'nav.suggest.desc': 'Lihat warna yang cantik dipasangkan',
+    'nav.game': 'Kuiz Warna',         'nav.game.desc': 'Cuba teka warna dengan betul!',
+    'nav.lab': 'Makmal Warna',        'nav.lab.desc': 'Campur warna sesuka hati!',
+    'nav.progress': 'Rekod Saya',     'nav.progress.desc': 'Tengok berapa warna dah belajar!',
+    'pill.camera':'KAMERA', 'pill.fun':'SERONOK', 'pill.suggest':'CADANGAN',
+    'pill.soon':'SEGERA', 'pill.free':'BEBAS', 'pill.record':'REKOD',
+    'lens.title': '🔍 Kesan Warna',
+    'lens.btn.open': '📷 Buka Kamera', 'lens.btn.close': '⏹ Tutup Kamera',
+    'lens.btn.upload': '🖼️ Pilih Gambar',
+    'lens.hint': '👆 Tekan pada gambar untuk tahu nama warnanya · Atau pilih warna di bawah',
+    'lens.lbl.type': 'Jenis Warna', 'lens.lbl.code': 'Kod Warna', 'lens.lbl.mix': 'Cara Campuran',
+    'lens.cat.warm': 'Warna Hangat', 'lens.cat.cool': 'Warna Sejuk', 'lens.cat.neutral': 'Warna Neutral',
+    'lens.err.camera': 'Kamera tidak boleh dibuka. Cuba pilih gambar! 📷',
+    'mix.title': '🎨 Campuran Warna',
+    'mix.tab.sec': '🟢 Warna Sekunder', 'mix.tab.ter': '🔵 Warna Tertier',
+    'mix.subtitle.sec': '🎨 Pilih 2 warna primer untuk dicampurkan!',
+    'mix.subtitle.ter': '🔵 Pilih 1 warna primer + 1 warna campuran!',
+    'mix.bowl.stir': 'Gaul warna ini! 🌀',
+    'mix.bowl.hints': ['Gerakkan jari di dalam mangkuk! 🌀','Terus gaul...! 🌀','Warna mula bercampur! ✨','Hampir siap! 🎉','Selesai! 🥳'],
+    'mix.bowl.initial': 'Gerakkan jari di dalam mangkuk! 🌀',
+    'mix.btn.again': '↺ Cuba Lagi', 'mix.btn.clear': 'Buang pilihan',
+    'mix.empty.pick2': '👆 Pilih 2 warna cat', 'mix.empty.pick1': 'Pilih 1 lagi! 👇',
+    'mix.type.sec': 'Warna Sekunder', 'mix.type.ter': 'Warna Tertier',
+    'mix.err.max2': 'Pilih 2 warna sahaja! 🎨',
+    'mix.err.ter.invalid': 'Campuran ini tidak sesuai! Cuba pilih 1 warna asas + 1 warna campuran.',
+    'mix.err.ter.combo': 'Campuran ini tidak sesuai! Cuba yang lain. 😊',
+    'sug.title': '💡 Padanan Warna',
+    'sug.pick.lbl': 'Pilih Warna Kamu',
+    'sug.subheader': '✨ Warna yang cantik dipasangkan bersama:',
+    'sug.your.color': '🎨 Warna Kamu',
+    'sug.harm.opposite': '⚡ Warna Bertentangan',
+    'sug.harm.neighbor1': '🌿 Warna Jiran (+30°)', 'sug.harm.neighbor2': '🌿 Warna Jiran (-30°)',
+    'sug.harm.tri1': '🔺 Warna Segitiga 1',     'sug.harm.tri2': '🔺 Warna Segitiga 2',
+    'sug.tip.opposite': 'Warna yang paling berbeza! Bila dipakai bersama, nampak sangat menarik.',
+    'sug.tip.neighbor1': 'Warna yang hampir sama. Kelihatan lembut dan serasi.',
+    'sug.tip.neighbor2': 'Warna yang hampir sama. Cantik dan tidak mencolok mata.',
+    'sug.tip.tri1': 'Tiga warna yang sama jarak. Kelihatan seimbang dan ceria!',
+    'sug.tip.tri2': 'Melengkapkan set tiga warna tadi. Sangat meriah dipakai bersama!',
+    'game.title': '🎮 Kuiz Warna', 'game.soon': 'Sedang Dibina!',
+    'game.desc': 'Kuiz warna yang seronok lagi menarik\nakan hadir tidak lama lagi! 🌈',
+    'game.btn.back': '← Balik ke Menu',
+    'lab.title': '🧪 Makmal Warna',
+    'lab.hint': 'Tekan bulatan warna untuk tukar warna. Campur sesuka hati! 🎨',
+    'lab.btn.add': '➕ Tambah Warna',
+    'lab.result.lbl': 'Hasil Campuran',
+    'lab.color.lbl': 'Warna',
+    'lab.info.empty': 'Tambah 2 warna atau lebih untuk lihat hasil campuran! 🌈',
+    'lab.err.max': 'Dah cukup! Maksimum 5 warna. 😊',
+    'lab.err.min': 'Mesti ada sekurang-kurangnya 1 warna! 🎨',
+    'prog.title': '📊 Rekod Saya',
+    'prog.lbl.level': 'Tahap Kamu', 'prog.lbl.progress': 'Kemajuan kamu',
+    'prog.stat.colors': 'Warna Belajar', 'prog.stat.mixes': 'Kali Gaul', 'prog.stat.points': 'Mata',
+    'prog.learned.title': '🎨 Warna yang Sudah Belajar',
+    'prog.btn.reset': '🗑️ Mula Semula',
+    'prog.confirm.reset': 'Padam semua rekod dan warna yang dipelajari? Ini tidak boleh dibatalkan! 😢',
+    'prog.toast.reset': 'Rekod sudah dipadam. Semangat belajar semula! 💪',
+    'prog.empty.colors': 'Belum ada warna! 🌈\nCuba guna Campuran Warna atau Kesan Warna untuk mula belajar.',
+    'unit.points': 'mata',
+  },
+  en: {
+    'home.sub': 'Learn Colors the Fun Way',
+    'home.level.prefix': 'Level',
+    'nav.lens': 'Color Detector',     'nav.lens.desc': 'Detect colors from a photo or camera',
+    'nav.mix': 'Color Mixing',        'nav.mix.desc': 'Pick 2 colors and mix them!',
+    'nav.suggest': 'Color Matching',  'nav.suggest.desc': 'See beautiful color combinations',
+    'nav.game': 'Color Quiz',         'nav.game.desc': 'Try to guess the color correctly!',
+    'nav.lab': 'Color Lab',           'nav.lab.desc': 'Mix colors freely!',
+    'nav.progress': 'My Records',     'nav.progress.desc': 'See how many colors you\'ve learned!',
+    'pill.camera':'CAMERA', 'pill.fun':'FUN', 'pill.suggest':'SUGGEST',
+    'pill.soon':'SOON', 'pill.free':'FREE', 'pill.record':'RECORD',
+    'lens.title': '🔍 Color Detector',
+    'lens.btn.open': '📷 Open Camera', 'lens.btn.close': '⏹ Close Camera',
+    'lens.btn.upload': '🖼️ Choose Image',
+    'lens.hint': '👆 Tap the image to find out its color name · Or pick a color below',
+    'lens.lbl.type': 'Color Type', 'lens.lbl.code': 'Color Code', 'lens.lbl.mix': 'How to Mix',
+    'lens.cat.warm': 'Warm Color', 'lens.cat.cool': 'Cool Color', 'lens.cat.neutral': 'Neutral Color',
+    'lens.err.camera': 'Camera cannot be opened. Try choosing an image! 📷',
+    'mix.title': '🎨 Color Mixing',
+    'mix.tab.sec': '🟢 Secondary Colors', 'mix.tab.ter': '🔵 Tertiary Colors',
+    'mix.subtitle.sec': '🎨 Pick 2 primary colors to mix!',
+    'mix.subtitle.ter': '🔵 Pick 1 primary + 1 mixed color!',
+    'mix.bowl.stir': 'Stir the colors! 🌀',
+    'mix.bowl.hints': ['Move your finger in the bowl! 🌀','Keep stirring...! 🌀','Colors are mixing! ✨','Almost done! 🎉','Done! 🥳'],
+    'mix.bowl.initial': 'Move your finger in the bowl! 🌀',
+    'mix.btn.again': '↺ Try Again', 'mix.btn.clear': 'Clear selection',
+    'mix.empty.pick2': '👆 Pick 2 paint colors', 'mix.empty.pick1': 'Pick 1 more! 👇',
+    'mix.type.sec': 'Secondary Color', 'mix.type.ter': 'Tertiary Color',
+    'mix.err.max2': 'Pick only 2 colors! 🎨',
+    'mix.err.ter.invalid': 'This mix is not valid! Try 1 primary + 1 mixed color.',
+    'mix.err.ter.combo': 'This combination is not valid! Try another. 😊',
+    'sug.title': '💡 Color Matching',
+    'sug.pick.lbl': 'Choose Your Color',
+    'sug.subheader': '✨ Beautiful colors that go well together:',
+    'sug.your.color': '🎨 Your Color',
+    'sug.harm.opposite': '⚡ Opposite Color',
+    'sug.harm.neighbor1': '🌿 Neighbor Color (+30°)', 'sug.harm.neighbor2': '🌿 Neighbor Color (-30°)',
+    'sug.harm.tri1': '🔺 Triangle Color 1',           'sug.harm.tri2': '🔺 Triangle Color 2',
+    'sug.tip.opposite': 'The most different color! Together they look very eye-catching.',
+    'sug.tip.neighbor1': 'A color that is very similar. Looks soft and harmonious.',
+    'sug.tip.neighbor2': 'A color that is very similar. Pretty and easy on the eyes.',
+    'sug.tip.tri1': 'Three evenly spaced colors. Looks balanced and cheerful!',
+    'sug.tip.tri2': 'Completes the three-color set. Very vibrant together!',
+    'game.title': '🎮 Color Quiz', 'game.soon': 'Coming Soon!',
+    'game.desc': 'A fun and exciting color quiz\nis coming very soon! 🌈',
+    'game.btn.back': '← Back to Menu',
+    'lab.title': '🧪 Color Lab',
+    'lab.hint': 'Tap the color circle to change it. Mix freely! 🎨',
+    'lab.btn.add': '➕ Add Color',
+    'lab.result.lbl': 'Mixed Result',
+    'lab.color.lbl': 'Color',
+    'lab.info.empty': 'Add 2 or more colors to see the mixed result! 🌈',
+    'lab.err.max': 'That\'s enough! Maximum 5 colors. 😊',
+    'lab.err.min': 'There must be at least 1 color! 🎨',
+    'prog.title': '📊 My Records',
+    'prog.lbl.level': 'Your Level', 'prog.lbl.progress': 'Your progress',
+    'prog.stat.colors': 'Colors Learned', 'prog.stat.mixes': 'Times Mixed', 'prog.stat.points': 'Points',
+    'prog.learned.title': '🎨 Colors You\'ve Learned',
+    'prog.btn.reset': '🗑️ Reset',
+    'prog.confirm.reset': 'Delete all records and learned colors? This cannot be undone! 😢',
+    'prog.toast.reset': 'Records deleted. Keep learning! 💪',
+    'prog.empty.colors': 'No colors yet! 🌈\nTry Color Mixing or Color Detector to start learning.',
+    'unit.points': 'pts',
+  }
+};
+
+function t(key) { return T[curLang][key] || T.bm[key] || key; }
+
+function setLanguage(lang) {
+  curLang = lang;
+  localStorage.setItem('c2_lang', lang);
+  document.getElementById('btnBM').classList.toggle('active', lang==='bm');
+  document.getElementById('btnEN').classList.toggle('active', lang==='en');
+  document.documentElement.lang = lang==='bm'?'ms':'en';
+  applyTranslations();
+  updateHomeLevel();
+  const lensBtn = document.getElementById('lensActBtn');
+  if(lensBtn && !lStream) lensBtn.textContent = t('lens.btn.open');
+  if(document.getElementById('screen-suggest').classList.contains('active')) renderSuggest();
+  if(document.getElementById('screen-mix').classList.contains('active')) {
+    mixSetTab(mTab, false);
+    renderMixEmpty();
+    if(!mDone && mSel.length===0) document.getElementById('bowlHint').textContent = t('mix.bowl.initial');
+  }
+  if(document.getElementById('screen-lab').classList.contains('active')) renderLab();
+  if(document.getElementById('screen-progress').classList.contains('active')) renderProg();
+}
+
+function applyTranslations() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const val = t(key);
+    if(val.includes('\n')) el.innerHTML = val.replace(/\n/g,'<br>');
+    else el.textContent = val;
+  });
+}
+
+/* ═══════════════════════════════════════════════
+   DATA
+═══════════════════════════════════════════════ */
 const LETTERS=[{l:'C',c:'#FF2D2D'},{l:'O',c:'#FF8C00'},{l:'L',c:'#FFD700'},{l:'O',c:'#22C55E'},{l:'U',c:'#1A56FF'},{l:'R',c:'#9333EA'},{l:'I',c:'#FF2D2D'},{l:'A',c:'#FF8C00'}];
-const COLORS=[{id:'merah',name:'Merah',hex:'#FF2D2D',type:'primer'},{id:'biru',name:'Biru',hex:'#1A56FF',type:'primer'},{id:'kuning',name:'Kuning',hex:'#FFD700',type:'primer'},{id:'hijau',name:'Hijau',hex:'#22C55E',type:'sekunder'},{id:'oren',name:'Oren',hex:'#FF8C00',type:'sekunder'},{id:'ungu',name:'Ungu',hex:'#9333EA',type:'sekunder'}];
-const SEC={
-  'merah-biru':{hex:'#800080',name:'Ungu'},'biru-merah':{hex:'#800080',name:'Ungu'},
-  'merah-kuning':{hex:'#FFA500',name:'Oren'},'kuning-merah':{hex:'#FFA500',name:'Oren'},
-  'biru-kuning':{hex:'#008000',name:'Hijau'},'kuning-biru':{hex:'#008000',name:'Hijau'},
-};
-const TER={
-  'merah-oren':{hex:'#FF4500',name:'Merah Jingga'},'oren-merah':{hex:'#FF4500',name:'Merah Jingga'},
-  'merah-ungu':{hex:'#C71585',name:'Merah Ungu'},'ungu-merah':{hex:'#C71585',name:'Merah Ungu'},
-  'kuning-hijau':{hex:'#9ACD32',name:'Kuning Hijau'},'hijau-kuning':{hex:'#9ACD32',name:'Kuning Hijau'},
-  'kuning-oren':{hex:'#FFAA00',name:'Kuning Oren'},'oren-kuning':{hex:'#FFAA00',name:'Kuning Oren'},
-  'biru-hijau':{hex:'#008B8B',name:'Biru Hijau'},'hijau-biru':{hex:'#008B8B',name:'Biru Hijau'},
-  'biru-ungu':{hex:'#4B0082',name:'Biru Ungu'},'ungu-biru':{hex:'#4B0082',name:'Biru Ungu'},
-};
-const NAMED=[
-  {name:'Merah',hex:'#FF2D2D',r:255,g:45,b:45,cat:'Hangat',mix:'Warna asas! Campur dengan Biru jadi Ungu. Campur dengan Kuning jadi Oren.'},
-  {name:'Merah Tua',hex:'#8B0000',r:139,g:0,b:0,cat:'Hangat',mix:'Merah yang gelap. Campur merah dengan sedikit hitam.'},
-  {name:'Oren',hex:'#FF8C00',r:255,g:140,b:0,cat:'Hangat',mix:'Warna campuran! Merah + Kuning = Oren. 🟠'},
-  {name:'Kuning',hex:'#FFD700',r:255,g:215,b:0,cat:'Hangat',mix:'Warna asas! Campur dengan Merah jadi Oren. Campur dengan Biru jadi Hijau.'},
-  {name:'Hijau',hex:'#22C55E',r:34,g:197,b:94,cat:'Sejuk',mix:'Warna campuran! Biru + Kuning = Hijau. 🟢'},
-  {name:'Hijau Tua',hex:'#006400',r:0,g:100,b:0,cat:'Sejuk',mix:'Hijau yang gelap. Campur hijau dengan sedikit hitam.'},
-  {name:'Hijau Muda',hex:'#32CD32',r:50,g:205,b:50,cat:'Sejuk',mix:'Hijau yang cerah. Campur hijau dengan sedikit kuning.'},
-  {name:'Biru',hex:'#1A56FF',r:26,g:86,b:255,cat:'Sejuk',mix:'Warna asas! Campur dengan Merah jadi Ungu. Campur dengan Kuning jadi Hijau.'},
-  {name:'Biru Langit',hex:'#87CEEB',r:135,g:206,b:235,cat:'Sejuk',mix:'Biru yang cerah. Campur biru dengan banyak putih.'},
-  {name:'Biru Tua',hex:'#00008B',r:0,g:0,b:139,cat:'Sejuk',mix:'Biru yang gelap. Campur biru dengan sedikit hitam.'},
-  {name:'Ungu',hex:'#800080',r:128,g:0,b:128,cat:'Sejuk',mix:'Warna campuran! Merah + Biru = Ungu. 🟣'},
-  {name:'Ungu Muda',hex:'#E6E6FA',r:230,g:230,b:250,cat:'Sejuk',mix:'Ungu yang sangat cerah. Campur ungu dengan banyak putih.'},
-  {name:'Merah Ungu',hex:'#C71585',r:199,g:21,b:133,cat:'Hangat',mix:'Warna campuran! Merah + Ungu = Merah Ungu.'},
-  {name:'Biru Hijau',hex:'#008B8B',r:0,g:139,b:139,cat:'Sejuk',mix:'Warna campuran! Biru + Hijau = Biru Hijau.'},
-  {name:'Biru Ungu',hex:'#4B0082',r:75,g:0,b:130,cat:'Sejuk',mix:'Warna campuran! Biru + Ungu = Biru Ungu.'},
-  {name:'Kuning Hijau',hex:'#9ACD32',r:154,g:205,b:50,cat:'Sejuk',mix:'Warna campuran! Kuning + Hijau = Kuning Hijau.'},
-  {name:'Merah Jingga',hex:'#FF4500',r:255,g:69,b:0,cat:'Hangat',mix:'Warna campuran! Merah + Oren = Merah Jingga.'},
-  {name:'Putih',hex:'#FFFFFF',r:255,g:255,b:255,cat:'Neutral',mix:'Warna yang paling cerah! Ia bukan warna asas.'},
-  {name:'Hitam',hex:'#1A1A1A',r:26,g:26,b:26,cat:'Neutral',mix:'Warna yang paling gelap! Ia bukan warna asas.'},
-  {name:'Kelabu',hex:'#808080',r:128,g:128,b:128,cat:'Neutral',mix:'Campur hitam dan putih sama banyak.'},
-  {name:'Merah Jambu',hex:'#FFC0CB',r:255,g:192,b:203,cat:'Hangat',mix:'Campur merah dengan banyak putih.'},
-  {name:'Coklat',hex:'#8B4513',r:139,g:69,b:19,cat:'Hangat',mix:'Campur merah, kuning, dan sedikit biru.'},
-  {name:'Oren Muda',hex:'#FFCBA4',r:255,g:203,b:164,cat:'Hangat',mix:'Campur oren dengan banyak putih.'},
-  {name:'Biru Kehijauan',hex:'#40E0D0',r:64,g:224,b:208,cat:'Sejuk',mix:'Campur biru dengan hijau sama banyak.'},
-  {name:'Merah Jambu Oren',hex:'#FA8072',r:250,g:128,b:114,cat:'Hangat',mix:'Campur merah jambu dengan sedikit oren.'},
-  {name:'Biru Cerah',hex:'#00FFFF',r:0,g:255,b:255,cat:'Sejuk',mix:'Campur biru dan hijau sama banyak. Sangat cerah!'},
-  {name:'Merah Terang',hex:'#FF00FF',r:255,g:0,b:255,cat:'Hangat',mix:'Campur merah dengan biru muda. Warna yang sangat terang!'},
-  {name:'Kuning Emas',hex:'#FFD700',r:255,g:215,b:0,cat:'Hangat',mix:'Campuran kuning yang pekat. Warna seperti emas!'},
-  {name:'Putih Kekuningan',hex:'#FFFDD0',r:255,g:253,b:208,cat:'Neutral',mix:'Campur putih dengan sedikit kuning.'},
+
+const COLORS=[
+  {id:'merah', name:'Merah',  nameEn:'Red',    hex:'#FF2D2D',type:'primer'},
+  {id:'biru',  name:'Biru',   nameEn:'Blue',   hex:'#1A56FF',type:'primer'},
+  {id:'kuning',name:'Kuning', nameEn:'Yellow', hex:'#FFD700',type:'primer'},
+  {id:'hijau', name:'Hijau',  nameEn:'Green',  hex:'#22C55E',type:'sekunder'},
+  {id:'oren',  name:'Oren',   nameEn:'Orange', hex:'#FF8C00',type:'sekunder'},
+  {id:'ungu',  name:'Ungu',   nameEn:'Purple', hex:'#9333EA',type:'sekunder'},
 ];
-const LEVELS=[{name:'Pemula Warna',ico:'🌱',xp:10},{name:'Pelajar Warna',ico:'🎨',xp:20},{name:'Artis Muda',ico:'🖌️',xp:40},{name:'Pakar Warna',ico:'⭐',xp:80},{name:'Maestro Warna',ico:'🏆',xp:999}];
+
+const SEC={
+  'merah-biru':  {hex:'#800080',name:'Ungu',  nameEn:'Purple'},
+  'biru-merah':  {hex:'#800080',name:'Ungu',  nameEn:'Purple'},
+  'merah-kuning':{hex:'#FFA500',name:'Oren',  nameEn:'Orange'},
+  'kuning-merah':{hex:'#FFA500',name:'Oren',  nameEn:'Orange'},
+  'biru-kuning': {hex:'#008000',name:'Hijau', nameEn:'Green'},
+  'kuning-biru': {hex:'#008000',name:'Hijau', nameEn:'Green'},
+};
+
+const TER={
+  'merah-oren':  {hex:'#FF4500',name:'Merah Jingga',nameEn:'Red Orange'},
+  'oren-merah':  {hex:'#FF4500',name:'Merah Jingga',nameEn:'Red Orange'},
+  'merah-ungu':  {hex:'#C71585',name:'Merah Ungu',  nameEn:'Red Purple'},
+  'ungu-merah':  {hex:'#C71585',name:'Merah Ungu',  nameEn:'Red Purple'},
+  'kuning-hijau':{hex:'#9ACD32',name:'Kuning Hijau',nameEn:'Yellow Green'},
+  'hijau-kuning':{hex:'#9ACD32',name:'Kuning Hijau',nameEn:'Yellow Green'},
+  'kuning-oren': {hex:'#FFAA00',name:'Kuning Oren', nameEn:'Yellow Orange'},
+  'oren-kuning': {hex:'#FFAA00',name:'Kuning Oren', nameEn:'Yellow Orange'},
+  'biru-hijau':  {hex:'#008B8B',name:'Biru Hijau',  nameEn:'Blue Green'},
+  'hijau-biru':  {hex:'#008B8B',name:'Biru Hijau',  nameEn:'Blue Green'},
+  'biru-ungu':   {hex:'#4B0082',name:'Biru Ungu',   nameEn:'Blue Purple'},
+  'ungu-biru':   {hex:'#4B0082',name:'Biru Ungu',   nameEn:'Blue Purple'},
+};
+
+const NAMED=[
+  {name:'Merah',          nameEn:'Red',             hex:'#FF2D2D',r:255,g:45,b:45,   cat:'Hangat',
+   mix:'Warna asas! Campur dengan Biru jadi Ungu. Campur dengan Kuning jadi Oren.',
+   mixEn:'Primary color! Mix with Blue = Purple. Mix with Yellow = Orange.'},
+  {name:'Merah Tua',      nameEn:'Dark Red',         hex:'#8B0000',r:139,g:0,b:0,    cat:'Hangat',
+   mix:'Merah yang gelap. Campur merah dengan sedikit hitam.',
+   mixEn:'Dark red. Mix red with a little black.'},
+  {name:'Oren',           nameEn:'Orange',           hex:'#FF8C00',r:255,g:140,b:0,  cat:'Hangat',
+   mix:'Warna campuran! Merah + Kuning = Oren. 🟠',
+   mixEn:'Mixed color! Red + Yellow = Orange. 🟠'},
+  {name:'Kuning',         nameEn:'Yellow',           hex:'#FFD700',r:255,g:215,b:0,  cat:'Hangat',
+   mix:'Warna asas! Campur dengan Merah jadi Oren. Campur dengan Biru jadi Hijau.',
+   mixEn:'Primary color! Mix with Red = Orange. Mix with Blue = Green.'},
+  {name:'Hijau',          nameEn:'Green',            hex:'#22C55E',r:34,g:197,b:94,  cat:'Sejuk',
+   mix:'Warna campuran! Biru + Kuning = Hijau. 🟢',
+   mixEn:'Mixed color! Blue + Yellow = Green. 🟢'},
+  {name:'Hijau Tua',      nameEn:'Dark Green',       hex:'#006400',r:0,g:100,b:0,    cat:'Sejuk',
+   mix:'Hijau yang gelap. Campur hijau dengan sedikit hitam.',
+   mixEn:'Dark green. Mix green with a little black.'},
+  {name:'Hijau Muda',     nameEn:'Light Green',      hex:'#32CD32',r:50,g:205,b:50,  cat:'Sejuk',
+   mix:'Hijau yang cerah. Campur hijau dengan sedikit kuning.',
+   mixEn:'Bright green. Mix green with a little yellow.'},
+  {name:'Biru',           nameEn:'Blue',             hex:'#1A56FF',r:26,g:86,b:255,  cat:'Sejuk',
+   mix:'Warna asas! Campur dengan Merah jadi Ungu. Campur dengan Kuning jadi Hijau.',
+   mixEn:'Primary color! Mix with Red = Purple. Mix with Yellow = Green.'},
+  {name:'Biru Langit',    nameEn:'Sky Blue',         hex:'#87CEEB',r:135,g:206,b:235,cat:'Sejuk',
+   mix:'Biru yang cerah. Campur biru dengan banyak putih.',
+   mixEn:'Light blue. Mix blue with lots of white.'},
+  {name:'Biru Tua',       nameEn:'Dark Blue',        hex:'#00008B',r:0,g:0,b:139,    cat:'Sejuk',
+   mix:'Biru yang gelap. Campur biru dengan sedikit hitam.',
+   mixEn:'Dark blue. Mix blue with a little black.'},
+  {name:'Ungu',           nameEn:'Purple',           hex:'#800080',r:128,g:0,b:128,  cat:'Sejuk',
+   mix:'Warna campuran! Merah + Biru = Ungu. 🟣',
+   mixEn:'Mixed color! Red + Blue = Purple. 🟣'},
+  {name:'Ungu Muda',      nameEn:'Light Purple',     hex:'#E6E6FA',r:230,g:230,b:250,cat:'Sejuk',
+   mix:'Ungu yang sangat cerah. Campur ungu dengan banyak putih.',
+   mixEn:'Very light purple. Mix purple with lots of white.'},
+  {name:'Merah Ungu',     nameEn:'Red Purple',       hex:'#C71585',r:199,g:21,b:133, cat:'Hangat',
+   mix:'Warna campuran! Merah + Ungu = Merah Ungu.',
+   mixEn:'Mixed color! Red + Purple = Red Purple.'},
+  {name:'Biru Hijau',     nameEn:'Blue Green',       hex:'#008B8B',r:0,g:139,b:139,  cat:'Sejuk',
+   mix:'Warna campuran! Biru + Hijau = Biru Hijau.',
+   mixEn:'Mixed color! Blue + Green = Blue Green.'},
+  {name:'Biru Ungu',      nameEn:'Blue Purple',      hex:'#4B0082',r:75,g:0,b:130,   cat:'Sejuk',
+   mix:'Warna campuran! Biru + Ungu = Biru Ungu.',
+   mixEn:'Mixed color! Blue + Purple = Blue Purple.'},
+  {name:'Kuning Hijau',   nameEn:'Yellow Green',     hex:'#9ACD32',r:154,g:205,b:50, cat:'Sejuk',
+   mix:'Warna campuran! Kuning + Hijau = Kuning Hijau.',
+   mixEn:'Mixed color! Yellow + Green = Yellow Green.'},
+  {name:'Merah Jingga',   nameEn:'Red Orange',       hex:'#FF4500',r:255,g:69,b:0,   cat:'Hangat',
+   mix:'Warna campuran! Merah + Oren = Merah Jingga.',
+   mixEn:'Mixed color! Red + Orange = Red Orange.'},
+  {name:'Putih',          nameEn:'White',            hex:'#FFFFFF',r:255,g:255,b:255, cat:'Neutral',
+   mix:'Warna yang paling cerah! Ia bukan warna asas.',
+   mixEn:'The brightest color! It is not a primary color.'},
+  {name:'Hitam',          nameEn:'Black',            hex:'#1A1A1A',r:26,g:26,b:26,   cat:'Neutral',
+   mix:'Warna yang paling gelap! Ia bukan warna asas.',
+   mixEn:'The darkest color! It is not a primary color.'},
+  {name:'Kelabu',         nameEn:'Grey',             hex:'#808080',r:128,g:128,b:128, cat:'Neutral',
+   mix:'Campur hitam dan putih sama banyak.',
+   mixEn:'Mix black and white equally.'},
+  {name:'Merah Jambu',    nameEn:'Pink',             hex:'#FFC0CB',r:255,g:192,b:203, cat:'Hangat',
+   mix:'Campur merah dengan banyak putih.',
+   mixEn:'Mix red with lots of white.'},
+  {name:'Coklat',         nameEn:'Brown',            hex:'#8B4513',r:139,g:69,b:19,   cat:'Hangat',
+   mix:'Campur merah, kuning, dan sedikit biru.',
+   mixEn:'Mix red, yellow, and a little blue.'},
+  {name:'Oren Muda',      nameEn:'Light Orange',     hex:'#FFCBA4',r:255,g:203,b:164, cat:'Hangat',
+   mix:'Campur oren dengan banyak putih.',
+   mixEn:'Mix orange with lots of white.'},
+  {name:'Biru Kehijauan', nameEn:'Teal',             hex:'#40E0D0',r:64,g:224,b:208,  cat:'Sejuk',
+   mix:'Campur biru dengan hijau sama banyak.',
+   mixEn:'Mix blue with green equally.'},
+  {name:'Merah Jambu Oren',nameEn:'Salmon Pink',     hex:'#FA8072',r:250,g:128,b:114, cat:'Hangat',
+   mix:'Campur merah jambu dengan sedikit oren.',
+   mixEn:'Mix pink with a little orange.'},
+  {name:'Biru Cerah',     nameEn:'Bright Blue',      hex:'#00FFFF',r:0,g:255,b:255,   cat:'Sejuk',
+   mix:'Campur biru dan hijau sama banyak. Sangat cerah!',
+   mixEn:'Mix blue and green equally. Very bright!'},
+  {name:'Merah Terang',   nameEn:'Magenta',          hex:'#FF00FF',r:255,g:0,b:255,   cat:'Hangat',
+   mix:'Campur merah dengan biru muda. Warna yang sangat terang!',
+   mixEn:'Mix red with light blue. A very bright color!'},
+  {name:'Kuning Emas',    nameEn:'Golden Yellow',    hex:'#FFD700',r:255,g:215,b:0,   cat:'Hangat',
+   mix:'Campuran kuning yang pekat. Warna seperti emas!',
+   mixEn:'A rich yellow mix. Shiny like gold!'},
+  {name:'Putih Kekuningan',nameEn:'Off White',       hex:'#FFFDD0',r:255,g:253,b:208, cat:'Neutral',
+   mix:'Campur putih dengan sedikit kuning.',
+   mixEn:'Mix white with a little yellow.'},
+];
+
+const LEVELS=[
+  {name:'Pemula Warna',  nameEn:'Color Beginner', ico:'🌱',xp:10},
+  {name:'Pelajar Warna', nameEn:'Color Learner',  ico:'🎨',xp:20},
+  {name:'Artis Muda',    nameEn:'Young Artist',   ico:'🖌️',xp:40},
+  {name:'Pakar Warna',   nameEn:'Color Expert',   ico:'⭐',xp:80},
+  {name:'Maestro Warna', nameEn:'Color Master',   ico:'🏆',xp:999},
+];
+
+/* ── color helpers ── */
+function cName(c){ return curLang==='en'?(c.nameEn||c.name):c.name; }
+function cMix(c){  return curLang==='en'?(c.mixEn||c.mix):c.mix; }
+function catLabel(cat){
+  if(cat==='Hangat') return curLang==='en'?'Warm Color':'Warna Hangat';
+  if(cat==='Sejuk')  return curLang==='en'?'Cool Color':'Warna Sejuk';
+  return curLang==='en'?'Neutral Color':'Warna Neutral';
+}
+function blendName(b){ return curLang==='en'?(b.nameEn||b.name):b.name; }
 
 /* ── COLOR UTILS ── */
 const h2r = hex => { const h=hex.replace('#',''); return {r:parseInt(h.slice(0,2),16),g:parseInt(h.slice(2,4),16),b:parseInt(h.slice(4,6),16)}; };
 const r2h = (r,g,b) => '#'+[r,g,b].map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
-const lerp = (h1,h2,t) => { const a=h2r(h1),b=h2r(h2); return r2h(a.r+(b.r-a.r)*t,a.g+(b.g-a.g)*t,a.b+(b.b-a.b)*t); };
+const lerp = (h1,h2,t2) => { const a=h2r(h1),b=h2r(h2); return r2h(a.r+(b.r-a.r)*t2,a.g+(b.g-a.g)*t2,a.b+(b.b-a.b)*t2); };
 const dark = (hex,amt) => { const {r,g,b}=h2r(hex); return `rgb(${Math.round(r*(1-amt))},${Math.round(g*(1-amt))},${Math.round(b*(1-amt))})`; };
 const nearest = (r,g,b) => NAMED.reduce((best,c) => { const d=Math.sqrt((c.r-r)**2+(c.g-g)**2+(c.b-b)**2); return d<best.d?{...c,d}:best; }, {...NAMED[0],d:Infinity});
 const avgMix = hexes => { if(!hexes.length)return'#808080'; const s=hexes.reduce((a,h)=>{const {r,g,b}=h2r(h);return{r:a.r+r,g:a.g+g,b:a.b+b}},{r:0,g:0,b:0}); return r2h(s.r/hexes.length,s.g/hexes.length,s.b/hexes.length); };
@@ -447,9 +722,9 @@ function h2hsl(hex) {
 }
 function hsl2h(h,s,l) {
   h=((h%360)+360)%360;s/=100;l/=100;
-  const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;
+  const c2=(1-Math.abs(2*l-1))*s,x=c2*(1-Math.abs((h/60)%2-1)),m=l-c2/2;
   let r=0,g=0,b=0;
-  if(h<60){r=c;g=x;}else if(h<120){r=x;g=c;}else if(h<180){g=c;b=x;}else if(h<240){g=x;b=c;}else if(h<300){r=x;b=c;}else{r=c;b=x;}
+  if(h<60){r=c2;g=x;}else if(h<120){r=x;g=c2;}else if(h<180){g=c2;b=x;}else if(h<240){g=x;b=c2;}else if(h<300){r=x;b=c2;}else{r=c2;b=x;}
   return r2h((r+m)*255,(g+m)*255,(b+m)*255);
 }
 
@@ -469,7 +744,7 @@ function pop() {
   try {
     const AC=window.AudioContext||window.webkitAudioContext; if(!AC)return;
     const ctx=new AC();
-    [0,.05,.1].forEach(t=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(523+t*2000,ctx.currentTime+t);o.frequency.exponentialRampToValueAtTime(880+t*500,ctx.currentTime+t+.08);g.gain.setValueAtTime(.3,ctx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t+.15);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+t);o.stop(ctx.currentTime+t+.2);});
+    [0,.05,.1].forEach(t2=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(523+t2*2000,ctx.currentTime+t2);o.frequency.exponentialRampToValueAtTime(880+t2*500,ctx.currentTime+t2+.08);g.gain.setValueAtTime(.3,ctx.currentTime+t2);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+t2+.15);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+t2);o.stop(ctx.currentTime+t2+.2);});
   }catch(_){}
 }
 
@@ -502,14 +777,21 @@ function updateHomeLevel() {
   const p=gProg(); const xp=p.score||0;
   let lv=LEVELS[0],lvn=1,cum=0;
   LEVELS.forEach((l,i)=>{if(xp>=cum){lv=l;lvn=i+1;}cum+=l.xp;});
-  document.getElementById('homeLvlTxt').textContent=`${lv.ico} Tahap ${lvn} - ${lv.name}`;
+  const prefix = curLang==='en'?'Level':'Tahap';
+  const lvName = curLang==='en'?lv.nameEn:lv.name;
+  document.getElementById('homeLvlTxt').textContent=`${lv.ico} ${prefix} ${lvn} - ${lvName}`;
 }
 
 /* ══════════════ LENS ══════════════ */
 let lStream=null;
 function initLens() {
   const pr=document.getElementById('presetRow'); pr.innerHTML='';
-  NAMED.slice(0,24).forEach(c=>{const el=document.createElement('div');el.className='pswatch';el.style.background=c.hex;el.title=c.name;el.onclick=()=>showLensColor(c.r,c.g,c.b,c.hex);pr.appendChild(el);});
+  NAMED.slice(0,24).forEach(c=>{
+    const el=document.createElement('div'); el.className='pswatch';
+    el.style.background=c.hex; el.title=cName(c);
+    el.onclick=()=>showLensColor(c.r,c.g,c.b,c.hex);
+    pr.appendChild(el);
+  });
   const cv=document.getElementById('lens-canvas'); cv.onclick=lensCanvasClick;
 }
 function lensCanvasClick(e) {
@@ -522,29 +804,29 @@ function lensCanvasClick(e) {
 function showLensColor(r,g,b,hex) {
   const n=nearest(r,g,b);
   document.getElementById('lensSwatch').style.background=hex;
-  document.getElementById('lensName').textContent=n.name;
-  document.getElementById('lensCat').textContent=n.cat;
-  document.getElementById('lensKat').textContent='Warna '+n.cat;
+  document.getElementById('lensName').textContent=cName(n);
+  document.getElementById('lensCat').textContent=catLabel(n.cat);
+  document.getElementById('lensKat').textContent=catLabel(n.cat);
   document.getElementById('lensHexVal').textContent=hex.toUpperCase();
-  document.getElementById('lensMix').textContent=n.mix;
+  document.getElementById('lensMix').textContent=cMix(n);
   document.getElementById('lensPanel').classList.add('vis');
-  learnColor(n.hex,n.name);
+  learnColor(n.hex,cName(n));
 }
 async function lensActivate() {
   try {
-    if(lStream)lStream.getTracks().forEach(t=>t.stop());
+    if(lStream)lStream.getTracks().forEach(t2=>t2.stop());
     lStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
     const v=document.getElementById('lens-video'); v.srcObject=lStream;
     v.style.display='block'; document.getElementById('lens-canvas').style.display='none';
-    const btn=document.getElementById('lensActBtn'); btn.textContent='⏹ Tutup Kamera'; btn.onclick=lensStop;
+    const btn=document.getElementById('lensActBtn'); btn.textContent=t('lens.btn.close'); btn.onclick=lensStop;
     v.onloadedmetadata=()=>{v.play();lensCamLoop();};
-  }catch(_){ toast('Kamera tidak boleh dibuka. Cuba pilih gambar! 📷'); }
+  }catch(_){ toast(t('lens.err.camera')); }
 }
 function lensStop() {
-  lStream?.getTracks().forEach(t=>t.stop()); lStream=null;
+  lStream?.getTracks().forEach(t2=>t2.stop()); lStream=null;
   document.getElementById('lens-video').style.display='none';
   document.getElementById('lens-canvas').style.display='block';
-  const btn=document.getElementById('lensActBtn'); btn.textContent='📷 Buka Kamera'; btn.onclick=lensActivate;
+  const btn=document.getElementById('lensActBtn'); btn.textContent=t('lens.btn.open'); btn.onclick=lensActivate;
 }
 function lensCamLoop() {
   const v=document.getElementById('lens-video'),cv=document.getElementById('lens-canvas');
@@ -571,10 +853,11 @@ function lensUpload(e) {
 const STIR=420;
 let mTab='sekunder',mSel=[],mDist=0,mDone=false,mDrag=false,mLast=null,mBlend=null;
 
-function mixSetTab(t) {
-  mTab=t; document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('on',i===(t==='sekunder'?0:1)));
-  document.getElementById('mixTitle').textContent=t==='sekunder'?'🎨 Pilih 2 warna primer untuk dicampurkan!':'🔵 Pilih 1 warna primer + 1 warna campuran!';
-  mixReset();
+function mixSetTab(tab, doReset=true) {
+  mTab=tab;
+  document.querySelectorAll('.tab').forEach((b,i)=>b.classList.toggle('on',i===(tab==='sekunder'?0:1)));
+  document.getElementById('mixTitle').textContent=t(tab==='sekunder'?'mix.subtitle.sec':'mix.subtitle.ter');
+  if(doReset) mixReset();
 }
 function mixReset() {
   mSel=[]; mDist=0; mDone=false; mDrag=false; mLast=null; mBlend=null;
@@ -588,7 +871,7 @@ function resetBowl() {
   const ctx=document.getElementById('bowl-canvas').getContext('2d'); ctx.clearRect(0,0,200,200);
   document.getElementById('bowlRing').setAttribute('stroke-dashoffset','666');
   document.getElementById('bowlDone').style.display='none';
-  document.getElementById('bowlHint').textContent='Gaul warna di sini!';
+  document.getElementById('bowlHint').textContent=t('mix.bowl.initial');
   document.getElementById('bowlBg').style.background='';
 }
 function renderTubes() {
@@ -598,11 +881,12 @@ function renderTubes() {
     const sel=mSel.some(x=>x.id===c.id);
     const btn=document.createElement('button');
     btn.className='tube-btn'+(sel?' sel':'');
-    btn.innerHTML=tubeSVG(c.hex,c.name,sel)+`<div class="tube-lbl" style="${sel?'color:'+c.hex+';text-shadow:0 0 10px '+c.hex:''}">${c.name}</div>`;
+    const displayName=cName(c);
+    btn.innerHTML=tubeSVG(c.hex,displayName,sel)+`<div class="tube-lbl" style="${sel?'color:'+c.hex+';text-shadow:0 0 10px '+c.hex:''}">${displayName}</div>`;
     btn.onclick=()=>onTube(c); w.appendChild(btn);
   });
 }
-function tubeSVG(hex,name,sel) {
+function tubeSVG(hex,label,sel) {
   const d=dark(hex,.3),dd=dark(hex,.5),oy=sel?14:0,bh=sel?152:138;
   const glow=sel?`filter:drop-shadow(0 0 12px ${hex}bb)`:'filter:drop-shadow(0 3px 7px rgba(0,0,0,.4))';
   return `<svg width="50" height="${bh}" viewBox="0 0 56 ${bh}" style="overflow:visible;${glow}">
@@ -616,7 +900,7 @@ function tubeSVG(hex,name,sel) {
     <rect x="12" y="${oy+24}" width="9" height="70" rx="4" fill="rgba(255,255,255,.22)"/>
     <rect x="37" y="${oy+22}" width="7" height="74" rx="4" fill="rgba(0,0,0,.18)"/>
     <rect x="14" y="${oy+44}" width="28" height="22" rx="3" fill="rgba(0,0,0,.18)"/>
-    <text x="28" y="${oy+59}" text-anchor="middle" fill="white" font-size="9" font-weight="800" font-family="Nunito,system-ui,sans-serif">${name.toUpperCase()}</text>
+    <text x="28" y="${oy+59}" text-anchor="middle" fill="white" font-size="9" font-weight="800" font-family="Nunito,system-ui,sans-serif">${label.toUpperCase()}</text>
     <rect x="10" y="${oy+94}" width="36" height="8" rx="2" fill="${d}"/>
     <rect x="12" y="${oy+99}" width="32" height="5" rx="1" fill="${hex}" opacity=".4"/>
     <rect x="10" y="${oy+102}" width="36" height="6" rx="2" fill="${dd}"/>
@@ -629,17 +913,17 @@ function onTube(c) {
   if(mDone)return;
   const idx=mSel.findIndex(x=>x.id===c.id);
   if(idx>=0){mSel.splice(idx,1);renderTubes();document.getElementById('bowlWrap').style.display='none';renderMixEmpty();return;}
-  if(mSel.length>=2){toast('Pilih 2 warna sahaja! 🎨');return;}
+  if(mSel.length>=2){toast(t('mix.err.max2'));return;}
   mSel.push(c); renderTubes(); renderMixEmpty();
   if(mSel.length===2) {
     const key=`${mSel[0].id}-${mSel[1].id}`;
     let blend=mTab==='sekunder'?SEC[key]:null;
     if(mTab==='tertier'){
       const ps=mSel.filter(x=>x.type==='primer').length,ss=mSel.filter(x=>x.type==='sekunder').length;
-      if(ps!==1||ss!==1){toast('Campuran ini tidak sesuai! Cuba pilih 1 warna asas + 1 warna campuran.');mSel=[];renderTubes();renderMixEmpty();return;}
-      blend=TER[key]; if(!blend){toast('Campuran ini tidak sesuai! Cuba yang lain. 😊');mSel=[];renderTubes();renderMixEmpty();return;}
+      if(ps!==1||ss!==1){toast(t('mix.err.ter.invalid'));mSel=[];renderTubes();renderMixEmpty();return;}
+      blend=TER[key]; if(!blend){toast(t('mix.err.ter.combo'));mSel=[];renderTubes();renderMixEmpty();return;}
     }
-    mBlend=blend?{...blend,typeDesc:mTab==='sekunder'?'Warna Sekunder':'Warna Tertier'}:null;
+    mBlend=blend?{...blend,typeDesc:t(mTab==='sekunder'?'mix.type.sec':'mix.type.ter')}:null;
     showBowl();
   }
 }
@@ -658,8 +942,8 @@ function setupBowl() {
     if(!mDrag||!mLast||mDone)return;
     const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
     const dx=x-mLast.x,dy=y-mLast.y,dist=Math.sqrt(dx*dx+dy*dy);
-    const t=Math.min(mDist/STIR,1),ctx=cv.getContext('2d');
-    ctx.strokeStyle=lerp(mSel[0].hex,mSel[1].hex,t);ctx.lineWidth=22;ctx.lineCap='round';ctx.globalAlpha=.42;
+    const prog0=Math.min(mDist/STIR,1),ctx=cv.getContext('2d');
+    ctx.strokeStyle=lerp(mSel[0].hex,mSel[1].hex,prog0);ctx.lineWidth=22;ctx.lineCap='round';ctx.globalAlpha=.42;
     ctx.beginPath();ctx.moveTo(mLast.x,mLast.y);ctx.lineTo(x,y);ctx.stroke();
     mLast={x,y}; mDist+=dist;
     const prog=Math.min(mDist/STIR,1);
@@ -670,7 +954,7 @@ function setupBowl() {
 }
 function updateBowl(prog) {
   document.getElementById('bowlRing').setAttribute('stroke-dashoffset',666*(1-prog));
-  const hints=['Gerakkan jari di dalam mangkuk! 🌀','Terus gaul...! 🌀','Warna mula bercampur! ✨','Hampir siap! 🎉','Selesai! 🥳'];
+  const hints=t('mix.bowl.hints');
   document.getElementById('bowlHint').textContent=hints[Math.min(Math.floor(prog*5),4)];
   const segs=Math.max(2,Math.round(2+prog*14));
   const parts=Array.from({length:segs},(_,i)=>i%2===0?mSel[0].hex:mSel[1].hex);
@@ -682,20 +966,22 @@ function showMixResult() {
   if(!mBlend)return;
   document.getElementById('bowlWrap').style.display='none';
   const orb=document.getElementById('resultOrb');
+  const bName=blendName(mBlend);
   orb.style.background=mBlend.hex; orb.style.boxShadow=`0 0 0 5px rgba(255,255,255,.15),0 0 50px ${mBlend.hex}cc`;
+  mBlend.typeDesc=t(mTab==='sekunder'?'mix.type.sec':'mix.type.ter');
   document.getElementById('resultType').textContent=mBlend.typeDesc;
-  document.getElementById('resultName').textContent=mBlend.name;
+  document.getElementById('resultName').textContent=bName;
   document.getElementById('resultCaption').innerHTML=
-    `<span style="color:${mSel[0].hex};text-shadow:0 0 10px ${mSel[0].hex}">${mSel[0].name}</span><span style="color:var(--dim)"> + </span>`+
-    `<span style="color:${mSel[1].hex};text-shadow:0 0 10px ${mSel[1].hex}">${mSel[1].name}</span><span style="color:var(--dim)"> = </span>`+
-    `<span style="color:${mBlend.hex};text-shadow:0 0 10px ${mBlend.hex};font-size:16px">${mBlend.name}! 🎉</span>`;
+    `<span style="color:${mSel[0].hex};text-shadow:0 0 10px ${mSel[0].hex}">${cName(mSel[0])}</span><span style="color:var(--dim)"> + </span>`+
+    `<span style="color:${mSel[1].hex};text-shadow:0 0 10px ${mSel[1].hex}">${cName(mSel[1])}</span><span style="color:var(--dim)"> = </span>`+
+    `<span style="color:${mBlend.hex};text-shadow:0 0 10px ${mBlend.hex};font-size:16px">${bName}! 🎉</span>`;
   document.getElementById('mixResult').classList.add('vis');
-  learnColor(mBlend.hex,mBlend.name);
+  learnColor(mBlend.hex,bName);
 }
 function renderMixEmpty() {
   const e=document.getElementById('mixEmpty'),e1=document.getElementById('ec1'),e2=document.getElementById('ec2'),et=document.getElementById('emptyTxt'),cb=document.getElementById('clearBtn');
-  if(mSel.length===0){e1.style.background='transparent';e2.style.background='transparent';et.textContent='👆 Pilih 2 warna cat';cb.style.display='none';}
-  else if(mSel.length===1){e1.style.background=mSel[0].hex;e2.style.background='transparent';et.textContent='Pilih 1 lagi! 👇';cb.style.display='inline';}
+  if(mSel.length===0){e1.style.background='transparent';e2.style.background='transparent';et.textContent=t('mix.empty.pick2');cb.style.display='none';}
+  else if(mSel.length===1){e1.style.background=mSel[0].hex;e2.style.background='transparent';et.textContent=t('mix.empty.pick1');cb.style.display='inline';}
   e.style.display=mSel.length===2?'none':'flex';
 }
 
@@ -707,20 +993,20 @@ function initSuggest() {
 function renderSuggest() {
   const hex=document.getElementById('sug-color').value;
   const {r,g,b}=h2r(hex); const n=nearest(r,g,b);
-  document.getElementById('sugBaseName').textContent=n.name;
+  document.getElementById('sugBaseName').textContent=cName(n);
   const [h,s,l]=h2hsl(hex);
   const harms=[
-    {hex:hsl2h(h+180,s,l),lbl:'⚡ Warna Bertentangan',tip:'Warna yang paling berbeza! Bila dipakai bersama, nampak sangat menarik.'},
-    {hex:hsl2h(h+30,s,l),lbl:'🌿 Warna Jiran (+30°)',tip:'Warna yang hampir sama. Kelihatan lembut dan serasi.'},
-    {hex:hsl2h(h-30,s,l),lbl:'🌿 Warna Jiran (-30°)',tip:'Warna yang hampir sama. Cantik dan tidak mencolok mata.'},
-    {hex:hsl2h(h+120,s,l),lbl:'🔺 Warna Segitiga 1',tip:'Tiga warna yang sama jarak. Kelihatan seimbang dan ceria!'},
-    {hex:hsl2h(h+240,s,l),lbl:'🔺 Warna Segitiga 2',tip:'Melengkapkan set tiga warna tadi. Sangat meriah dipakai bersama!'},
+    {hex:hsl2h(h+180,s,l),lbl:t('sug.harm.opposite'), tip:t('sug.tip.opposite')},
+    {hex:hsl2h(h+30,s,l), lbl:t('sug.harm.neighbor1'),tip:t('sug.tip.neighbor1')},
+    {hex:hsl2h(h-30,s,l), lbl:t('sug.harm.neighbor2'),tip:t('sug.tip.neighbor2')},
+    {hex:hsl2h(h+120,s,l),lbl:t('sug.harm.tri1'),     tip:t('sug.tip.tri1')},
+    {hex:hsl2h(h+240,s,l),lbl:t('sug.harm.tri2'),     tip:t('sug.tip.tri2')},
   ];
   const g2=document.getElementById('sugGrid'); g2.innerHTML='';
   const base=document.createElement('div'); base.className='sug-card'; base.style.gridColumn='1/-1';
-  base.innerHTML=`<div class="sug-swatch-row"><div class="sug-swatch" style="background:${hex};width:52px;height:52px"></div><div><div class="sug-harm">🎨 Warna Kamu</div><div class="sug-cname">${n.name}</div><div class="sug-hex">${hex.toUpperCase()}</div></div></div><div class="sug-tip">${n.mix}</div>`;
+  base.innerHTML=`<div class="sug-swatch-row"><div class="sug-swatch" style="background:${hex};width:52px;height:52px"></div><div><div class="sug-harm">${t('sug.your.color')}</div><div class="sug-cname">${cName(n)}</div><div class="sug-hex">${hex.toUpperCase()}</div></div></div><div class="sug-tip">${cMix(n)}</div>`;
   g2.appendChild(base);
-  harms.forEach(h2=>{const n2=nearest(...Object.values(h2r(h2.hex)));const card=document.createElement('div');card.className='sug-card';card.innerHTML=`<div class="sug-swatch-row"><div class="sug-swatch" style="background:${h2.hex}"></div><div><div class="sug-harm">${h2.lbl}</div><div class="sug-cname">${n2.name}</div><div class="sug-hex">${h2.hex.toUpperCase()}</div></div></div><div class="sug-tip">${h2.tip}</div>`;g2.appendChild(card);});
+  harms.forEach(h2=>{const n2=nearest(...Object.values(h2r(h2.hex)));const card=document.createElement('div');card.className='sug-card';card.innerHTML=`<div class="sug-swatch-row"><div class="sug-swatch" style="background:${h2.hex}"></div><div><div class="sug-harm">${h2.lbl}</div><div class="sug-cname">${cName(n2)}</div><div class="sug-hex">${h2.hex.toUpperCase()}</div></div></div><div class="sug-tip">${h2.tip}</div>`;g2.appendChild(card);});
 }
 
 /* ══════════════ LAB ══════════════ */
@@ -730,12 +1016,12 @@ function initLab() {
   renderLab();
 }
 function labAdd() {
-  if(labWells.length>=5){toast('Dah cukup! Maksimum 5 warna. 😊');return;}
+  if(labWells.length>=5){toast(t('lab.err.max'));return;}
   labWells.push({hex:'#'+Math.floor(Math.random()*0xFFFFFF).toString(16).padStart(6,'0'),id:Date.now()});
   renderLab();
 }
 function labRemove(id) {
-  if(labWells.length<=1){toast('Mesti ada sekurang-kurangnya 1 warna! 🎨');return;}
+  if(labWells.length<=1){toast(t('lab.err.min'));return;}
   labWells=labWells.filter(w=>w.id!==id); renderLab();
 }
 function renderLab() {
@@ -748,7 +1034,7 @@ function renderLab() {
     const sw=document.createElement('div'); sw.className='lab-swatch'; sw.style.background=w.hex;
     well.appendChild(sw); well.appendChild(inp);
     const rem=document.createElement('div'); rem.className='lab-rem'; rem.textContent='×'; rem.onclick=()=>labRemove(w.id);
-    const lbl=document.createElement('div'); lbl.className='lab-lbl'; lbl.textContent=`Warna ${i+1}`;
+    const lbl=document.createElement('div'); lbl.className='lab-lbl'; lbl.textContent=`${t('lab.color.lbl')} ${i+1}`;
     div.appendChild(well); div.appendChild(rem); div.appendChild(lbl);
     wrap.appendChild(div);
   });
@@ -759,37 +1045,50 @@ function labResult() {
   const hexes=labWells.map(w=>w.hex);
   const mixed=avgMix(hexes); const {r,g,b}=h2r(mixed); const n=nearest(r,g,b);
   const orb=document.getElementById('labOrb'); orb.style.background=mixed; orb.style.boxShadow=`0 0 40px ${mixed}55`;
-  document.getElementById('labRName').textContent=n.name;
+  document.getElementById('labRName').textContent=cName(n);
   document.getElementById('labHex').textContent=mixed.toUpperCase();
-  document.getElementById('labInfo').textContent=hexes.length>=2?`${hexes.length} warna dicampur = ${n.name}! ✨ ${n.mix}`:'Tambah 2 warna atau lebih untuk lihat hasil campuran! 🌈';
+  const infoEl=document.getElementById('labInfo');
+  if(hexes.length>=2){
+    infoEl.textContent=`${hexes.length} ${curLang==='en'?'colors mixed':'warna dicampur'} = ${cName(n)}! ✨ ${cMix(n)}`;
+  } else {
+    infoEl.textContent=t('lab.info.empty');
+  }
 }
 
 /* ══════════════ PROGRESS ══════════════ */
 function renderProg() {
   const p=gProg(); const xp=p.score||0;
-  let lv=LEVELS[0],lvn=1,prev=0,next=LEVELS[0].xp,cum=0;
+  let lv=LEVELS[0],lvn=1,cum=0,prev=0,next=LEVELS[0].xp;
   LEVELS.forEach((l,i)=>{if(xp>=cum){lv=l;lvn=i+1;prev=cum;next=cum+l.xp;}cum+=l.xp;});
   const pct=Math.min(((xp-prev)/(next-prev))*100,100);
   document.getElementById('pLvlNum').textContent=lvn;
-  document.getElementById('pLvlName').textContent=lv.name;
+  document.getElementById('pLvlName').textContent=curLang==='en'?lv.nameEn:lv.name;
   document.getElementById('pLvlIco').textContent=lv.ico;
-  document.getElementById('pXp').textContent=`${xp-prev} / ${next-prev} mata`;
+  const pts=t('unit.points');
+  document.getElementById('pXp').textContent=`${xp-prev} / ${next-prev} ${pts}`;
   document.getElementById('pBar').style.width=pct+'%';
   document.getElementById('sCols').textContent=p.colors.length;
   document.getElementById('sMix').textContent=p.mixCount;
   document.getElementById('sScore').textContent=xp;
   const lg=document.getElementById('learnedGrid');
   lg.innerHTML=p.colors.length===0
-    ?'<div style="color:var(--dim);font-size:13px;line-height:1.6">Belum ada warna! 🌈<br>Cuba guna Campuran Warna atau Kesan Warna untuk mula belajar.</div>'
+    ?`<div style="color:var(--dim);font-size:13px;line-height:1.6">${t('prog.empty.colors').replace('\n','<br>')}</div>`
     :p.colors.map(c=>`<div class="learned-chip"><div class="ldot" style="background:${c.hex}"></div>${c.name}</div>`).join('');
 }
 function progReset() {
-  if(confirm('Padam semua rekod dan warna yang dipelajari? Ini tidak boleh dibatalkan! 😢')){sProg({});renderProg();updateHomeLevel();toast('Rekod sudah dipadam. Semangat belajar semula! 💪');}
+  if(confirm(t('prog.confirm.reset'))){sProg({});renderProg();updateHomeLevel();toast(t('prog.toast.reset'));}
 }
 
 /* ══════════════ INIT ══════════════ */
 document.addEventListener('DOMContentLoaded',()=>{
-  initBg(); initHome(); renderTubes(); renderMixEmpty();
+  initBg(); initHome();
+  applyTranslations();
+  setLanguage(curLang);
+  renderTubes(); renderMixEmpty();
+  mixSetTab('sekunder', false);
+  document.getElementById('bowlHint').textContent=t('mix.bowl.initial');
+  const presetsInit=document.getElementById('presetRow');
+  if(presetsInit) NAMED.slice(0,24).forEach(c=>{const el=document.createElement('div');el.className='pswatch';el.style.background=c.hex;el.title=cName(c);el.onclick=()=>showLensColor(c.r,c.g,c.b,c.hex);presetsInit.appendChild(el);});
 });
 </script>
 </body>
