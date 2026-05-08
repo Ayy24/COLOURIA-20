@@ -338,7 +338,7 @@ function MixingBowl({ color1, color2, resultHex, onComplete }: {
 
   const hint =
     progress === 0 ? "Gaul warna di sini!" :
-    progress < 0.35 ? "Terus gaul..." :
+    progress < 0.35 ? "Terus gaul lagi..." :
     progress < 0.7  ? "Warna bercampur..." :
     progress < 0.95 ? "Hampir siap!" :
     "Selesai!";

@@ -25,10 +25,10 @@
 
     /* ── Background ── */
     #bgWrap { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
-    .orb { position:absolute; border-radius:50%; filter:blur(80px); opacity:.18; animation:orbPulse 6s ease-in-out infinite; }
-    @keyframes orbPulse { 0%,100%{transform:scale(1);opacity:.18} 50%{transform:scale(1.15);opacity:.28} }
-    .ptcl { position:absolute; border-radius:50%; filter:blur(1px); animation:rise linear infinite; }
-    @keyframes rise { 0%{transform:translateY(0) scale(.5);opacity:0} 15%{opacity:.7} 85%{opacity:.7} 100%{transform:translateY(-110vh) scale(.3);opacity:0} }
+    .orb { position:absolute; border-radius:50%; filter:blur(50px); opacity:0.35; animation:orbPulse 4s ease-in-out infinite; mix-blend-mode: screen; }
+    @keyframes orbPulse { 0%,100%{transform:scale(1);opacity:.25} 50%{transform:scale(1.5);opacity:.45} }
+    .ptcl { position:absolute; border-radius:50%; width:10px; height:10px; background: white; opacity: 0.9; animation:rise 3.5s linear infinite; box-shadow: 0 0 14px rgba(255,255,255,1);}
+    @keyframes rise { 0%{transform:translateY(0) scale(.6);opacity:0} 15%{opacity:.9} 85%{opacity:.9} 100%{transform:translateY(-110vh) scale(.4);opacity:0} }
 
     /* ── Language Toggle ── */
     #langToggle { position:fixed; top:12px; right:14px; z-index:1000; display:flex; align-items:center; gap:3px; background:rgba(0,0,0,.4); border:1px solid rgba(255,255,255,.15); border-radius:50px; padding:4px; backdrop-filter:blur(12px); }
@@ -211,7 +211,7 @@
       <div><div class="hcard-name" data-i18n="nav.suggest"></div><div class="hcard-desc" data-i18n="nav.suggest.desc"></div></div>
       <div class="hcard-pill" style="background:rgba(34,197,94,.15);color:#22C55E" data-i18n="pill.suggest"></div>
     </div>
-    <div class="hcard" onclick="go('game')" style="border-color:rgba(255,45,45,.3)">
+    <div class="hcard" onclick="window.open('https://paint-runner--colouriadilia.replit.app', '_blank')"" style="border-color:rgba(255,45,45,.3)">
       <div class="hcard-ico">🎮</div>
       <div><div class="hcard-name" data-i18n="nav.game"></div><div class="hcard-desc" data-i18n="nav.game.desc"></div></div>
       <div class="hcard-pill" style="background:rgba(255,45,45,.15);color:#FF2D2D" data-i18n="pill.soon"></div>
@@ -399,12 +399,12 @@ let curLang = localStorage.getItem('c2_lang') || 'bm';
 
 const T = {
   bm: {
-    'home.sub': 'Belajar Warna Dengan Seronok',
+    'home.sub': 'Belajar Warna Dengan Ceria',
     'home.level.prefix': 'Tahap',
     'nav.lens': 'Kesan Warna',        'nav.lens.desc': 'Teka warna dari gambar atau kamera',
     'nav.mix': 'Campuran Warna',      'nav.mix.desc': 'Pilih 2 warna dan gaul sama!',
     'nav.suggest': 'Padanan Warna',   'nav.suggest.desc': 'Lihat warna yang cantik dipasangkan',
-    'nav.game': 'Kuiz Warna',         'nav.game.desc': 'Cuba teka warna dengan betul!',
+    'nav.game': 'Larian Warna',         'nav.game.desc': 'Permainan refleks warna yang pantas!',
     'nav.lab': 'Makmal Warna',        'nav.lab.desc': 'Campur warna sesuka hati!',
     'nav.progress': 'Rekod Saya',     'nav.progress.desc': 'Tengok berapa warna dah belajar!',
     'pill.camera':'KAMERA', 'pill.fun':'SERONOK', 'pill.suggest':'CADANGAN',
@@ -468,7 +468,7 @@ const T = {
     'nav.lens': 'Color Detector',     'nav.lens.desc': 'Detect colors from a photo or camera',
     'nav.mix': 'Color Mixing',        'nav.mix.desc': 'Pick 2 colors and mix them!',
     'nav.suggest': 'Color Matching',  'nav.suggest.desc': 'See beautiful color combinations',
-    'nav.game': 'Color Quiz',         'nav.game.desc': 'Try to guess the color correctly!',
+    'nav.game': 'Paint Runner',         'nav.game.desc': 'A fast-paced color reflex game!',
     'nav.lab': 'Color Lab',           'nav.lab.desc': 'Mix colors freely!',
     'nav.progress': 'My Records',     'nav.progress.desc': 'See how many colors you\'ve learned!',
     'pill.camera':'CAMERA', 'pill.fun':'FUN', 'pill.suggest':'SUGGEST',
