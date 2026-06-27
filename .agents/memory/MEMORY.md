@@ -1,0 +1,1 @@
+- [Color matching algorithm](color-matching.md) — must use CIE Lab Δ-E, not RGB/redmean; grey false-positives guaranteed with RGB-space metrics

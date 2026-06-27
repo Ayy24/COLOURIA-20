@@ -2708,6 +2708,79 @@
           mix: "Campur putih dengan sedikit kuning.",
           mixEn: "Mix white with a little yellow.",
         },
+        /* ── Gap-fillers: medium blues, crimson, maroon, olive, tan ── */
+        {
+          name: "Biru Bunga",
+          nameEn: "Cornflower Blue",
+          hex: "#6495ED",
+          r: 100, g: 149, b: 237,
+          cat: "Sejuk",
+          mix: "Biru sederhana yang lembut. Seperti warna bunga jagung.",
+          mixEn: "A soft medium blue, like the colour of a cornflower.",
+        },
+        {
+          name: "Biru Keluli",
+          nameEn: "Steel Blue",
+          hex: "#4682B4",
+          r: 70, g: 130, b: 180,
+          cat: "Sejuk",
+          mix: "Biru keabu-abuan. Campur biru dengan sedikit putih dan kelabu.",
+          mixEn: "A blue-grey tone. Mix blue with a little white and grey.",
+        },
+        {
+          name: "Merah Marun",
+          nameEn: "Crimson",
+          hex: "#DC143C",
+          r: 220, g: 20, b: 60,
+          cat: "Hangat",
+          mix: "Merah yang pekat dan dalam. Seperti warna darah.",
+          mixEn: "A deep, rich red. Like the colour of blood.",
+        },
+        {
+          name: "Maroon",
+          nameEn: "Maroon",
+          hex: "#800000",
+          r: 128, g: 0, b: 0,
+          cat: "Hangat",
+          mix: "Merah gelap kecoklatan. Campur merah dengan banyak hitam.",
+          mixEn: "A dark brownish-red. Mix red with lots of black.",
+        },
+        {
+          name: "Hijau Zaitun",
+          nameEn: "Olive",
+          hex: "#808000",
+          r: 128, g: 128, b: 0,
+          cat: "Hangat",
+          mix: "Hijau kekuningan dan gelap. Campur kuning dengan sedikit hitam dan hijau.",
+          mixEn: "A dark yellow-green. Mix yellow with a little black and green.",
+        },
+        {
+          name: "Tan",
+          nameEn: "Tan",
+          hex: "#D2B48C",
+          r: 210, g: 180, b: 140,
+          cat: "Hangat",
+          mix: "Coklat muda yang hangat. Seperti warna pasir pantai.",
+          mixEn: "A light warm brown. Like the colour of beach sand.",
+        },
+        {
+          name: "Ungu Sederhana",
+          nameEn: "Medium Purple",
+          hex: "#9370DB",
+          r: 147, g: 112, b: 219,
+          cat: "Sejuk",
+          mix: "Ungu yang cerah dan sederhana. Campur merah jambu dengan biru.",
+          mixEn: "A bright medium purple. Mix pink with blue.",
+        },
+        {
+          name: "Merah Ros",
+          nameEn: "Rose",
+          hex: "#FF007F",
+          r: 255, g: 0, b: 127,
+          cat: "Hangat",
+          mix: "Merah yang cerah seperti bunga ros. Campur merah dengan sedikit ungu.",
+          mixEn: "A vivid red like a rose flower. Mix red with a little purple.",
+        },
       ];
 
       const LEVELS = [
@@ -2767,18 +2840,30 @@
         const { r, g, b } = h2r(hex);
         return `rgb(${Math.round(r * (1 - amt))},${Math.round(g * (1 - amt))},${Math.round(b * (1 - amt))})`;
       };
-      const nearest = (r, g, b) =>
-        NAMED.reduce(
-          (best, c) => {
-            const rm = (c.r + r) / 2;
-            const dr = c.r - r, dg = c.g - g, db = c.b - b;
-            const d = Math.sqrt(
-              (2 + rm / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rm) / 256) * db * db,
-            );
-            return d < best.d ? { ...c, d } : best;
-          },
-          { ...NAMED[0], d: Infinity },
-        );
+      /* ── CIE Lab conversion (D65 illuminant) ── */
+      function rgb2lab(r, g, b) {
+        let R = r/255, G = g/255, B = b/255;
+        R = R > 0.04045 ? Math.pow((R+0.055)/1.055, 2.4) : R/12.92;
+        G = G > 0.04045 ? Math.pow((G+0.055)/1.055, 2.4) : G/12.92;
+        B = B > 0.04045 ? Math.pow((B+0.055)/1.055, 2.4) : B/12.92;
+        let X = (R*0.4124564 + G*0.3575761 + B*0.1804375) / 0.95047;
+        let Y = (R*0.2126729 + G*0.7151522 + B*0.0721750) / 1.00000;
+        let Z = (R*0.0193339 + G*0.1191920 + B*0.9503041) / 1.08883;
+        const f = v => v > 0.008856 ? Math.cbrt(v) : 7.787*v + 16/116;
+        return [116*f(Y) - 16, 500*(f(X)-f(Y)), 200*(f(Y)-f(Z))];
+      }
+      /* Pre-compute Lab for every named colour once */
+      const NAMED_LAB = NAMED.map(c => rgb2lab(c.r, c.g, c.b));
+      /* Delta-E CIE76 — humans cannot distinguish hue from lightness in RGB,
+         but Lab separates them, so a saturated blue can never be "nearest grey" */
+      const nearest = (r, g, b) => {
+        const [L, A, B2] = rgb2lab(r, g, b);
+        return NAMED.reduce((best, c, i) => {
+          const [L2, A2, B3] = NAMED_LAB[i];
+          const d = Math.sqrt((L-L2)**2 + (A-A2)**2 + (B2-B3)**2);
+          return d < best.d ? { ...c, d } : best;
+        }, { ...NAMED[0], d: Infinity });
+      };
       const avgMix = (hexes) => {
         if (!hexes.length) return "#808080";
         const s = hexes.reduce(
