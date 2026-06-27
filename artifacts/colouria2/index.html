@@ -490,33 +490,6 @@
         gap: 10px;
         padding: 0 14px;
       }
-      .lens-cb-row {
-        display: flex;
-        gap: 6px;
-        padding: 8px 14px 0;
-        overflow-x: auto;
-      }
-      .lens-cb-btn {
-        flex: 1;
-        min-width: 64px;
-        padding: 5px 8px;
-        border-radius: 20px;
-        border: 1.5px solid var(--card-b);
-        background: var(--card);
-        color: var(--text);
-        font-size: 11px;
-        font-weight: 600;
-        cursor: pointer;
-        opacity: 0.55;
-        transition: opacity 0.2s, background 0.2s, border-color 0.2s;
-        white-space: nowrap;
-      }
-      .lens-cb-btn.active {
-        opacity: 1;
-        background: var(--accent);
-        border-color: var(--accent);
-        color: #fff;
-      }
       .lens-panel {
         margin: 10px 14px;
         display: none;
@@ -1433,12 +1406,6 @@
           onchange="lensUpload(event)"
         />
       </div>
-      <div class="lens-cb-row">
-        <button class="lens-cb-btn active" id="lens-cb-normal" onclick="lensCbSet('normal')" data-i18n="lens.cb.normal"></button>
-        <button class="lens-cb-btn" id="lens-cb-protan" onclick="lensCbSet('protan')" data-i18n="lens.cb.protan"></button>
-        <button class="lens-cb-btn" id="lens-cb-deutan" onclick="lensCbSet('deutan')" data-i18n="lens.cb.deutan"></button>
-        <button class="lens-cb-btn" id="lens-cb-tritan" onclick="lensCbSet('tritan')" data-i18n="lens.cb.tritan"></button>
-      </div>
       <div class="lens-hint" data-i18n="lens.hint"></div>
       <div class="preset-row" id="presetRow"></div>
       <div
@@ -2004,10 +1971,6 @@
           "lens.btn.open": "📷 Buka Kamera",
           "lens.btn.close": "⏹ Tutup Kamera",
           "lens.btn.upload": "🖼️ Pilih Gambar",
-          "lens.cb.normal": "👁 Normal",
-          "lens.cb.protan": "Protanopia",
-          "lens.cb.deutan": "Deuteranopia",
-          "lens.cb.tritan": "Tritanopia",
           "lens.hint":
             "👆 Tekan pada gambar untuk tahu nama warnanya · Atau pilih warna di bawah",
           "lens.lbl.type": "Jenis Warna",
@@ -2142,10 +2105,6 @@
           "lens.btn.open": "📷 Open Camera",
           "lens.btn.close": "⏹ Close Camera",
           "lens.btn.upload": "🖼️ Choose Image",
-          "lens.cb.normal": "👁 Normal",
-          "lens.cb.protan": "Protanopia",
-          "lens.cb.deutan": "Deuteranopia",
-          "lens.cb.tritan": "Tritanopia",
           "lens.hint":
             "👆 Tap the image to find out its color name · Or pick a color below",
           "lens.lbl.type": "Color Type",
@@ -2906,7 +2865,7 @@
       }
 
       /* ══════════════ LENS ══════════════ */
-      let lStream = null, lCbMode = "normal";
+      let lStream = null;
       function initLens() {
         const pr = document.getElementById("presetRow");
         pr.innerHTML = "";
@@ -2948,12 +2907,7 @@
         try {
           if (lStream) lStream.getTracks().forEach((t2) => t2.stop());
           lStream = await navigator.mediaDevices.getUserMedia({
-            video: {
-              facingMode: "environment",
-              width: { ideal: 1920, min: 640 },
-              height: { ideal: 1080, min: 480 },
-              frameRate: { ideal: 30, min: 15 },
-            },
+            video: { facingMode: "environment" },
           });
           const v = document.getElementById("lens-video");
           v.srcObject = lStream;
@@ -2979,23 +2933,11 @@
         btn.textContent = t("lens.btn.open");
         btn.onclick = lensActivate;
       }
-      function lensCbSet(mode) {
-        lCbMode = mode;
-        const cv = document.getElementById("lens-canvas");
-        cv.style.filter = mode === "normal" ? "" : `url(#lens-cb-${mode})`;
-        document.querySelectorAll(".lens-cb-btn").forEach((b) => b.classList.remove("active"));
-        const btn = document.getElementById("lens-cb-" + mode);
-        if (btn) btn.classList.add("active");
-      }
       function lensCamLoop() {
         const v = document.getElementById("lens-video"),
           cv = document.getElementById("lens-canvas");
-        /* Cap canvas at 1280 wide — enough for sharp display, keeps CB fast */
-        const MAX_W = 1280;
-        const vw = v.videoWidth || 640, vh = v.videoHeight || 480;
-        const scale = vw > MAX_W ? MAX_W / vw : 1;
-        cv.width = Math.round(vw * scale);
-        cv.height = Math.round(vh * scale);
+        cv.width = v.videoWidth || 640;
+        cv.height = v.videoHeight || 480;
         const ctx = cv.getContext("2d");
         function draw() {
           if (v.readyState >= 2) ctx.drawImage(v, 0, 0, cv.width, cv.height);
@@ -3006,18 +2948,25 @@
         cv.addEventListener(
           "click",
           (e) => {
-            /* FIX: use the visible canvas rect, not the hidden video rect */
-            const r = cv.getBoundingClientRect();
-            if (!r.width || !r.height || !cv.width || !cv.height) return;
-            const sx = cv.width / r.width;
-            const sy = cv.height / r.height;
-            /* FIX: sample directly from canvas ctx — no tmp canvas needed */
-            const px = ctx.getImageData(
-              Math.floor((e.clientX - r.left) * sx),
-              Math.floor((e.clientY - r.top) * sy),
-              1,
-              1,
-            ).data;
+            const tmp = document.createElement("canvas");
+            tmp.width = v.videoWidth;
+            tmp.height = v.videoHeight;
+            tmp.getContext("2d").drawImage(v, 0, 0);
+            const r = v.getBoundingClientRect();
+            if (!r.width || !r.height || !v.videoWidth || !v.videoHeight) {
+              console.warn("Invalid video or layout size");
+              return;
+            }
+            const sx = v.videoWidth / r.width;
+            const sy = v.videoHeight / r.height;
+            const px = tmp
+              .getContext("2d")
+              .getImageData(
+                (e.clientX - r.left) * sx,
+                (e.clientY - r.top) * sy,
+                1,
+                1,
+              ).data;
             showLensColor(px[0], px[1], px[2], r2h(px[0], px[1], px[2]));
           },
           { once: false },
@@ -3374,12 +3323,7 @@
         try {
           if (cbStream) cbStop();
           cbStream = await navigator.mediaDevices.getUserMedia({
-            video: {
-              facingMode: "environment",
-              width: { ideal: 1280, min: 640 },
-              height: { ideal: 720, min: 480 },
-              frameRate: { ideal: 30, min: 15 },
-            },
+            video: { facingMode: "environment" },
           });
           const v = document.getElementById("cb-video");
           v.srcObject = cbStream;
@@ -3686,31 +3630,5 @@
         }
       });
     </script>
-  <!-- SVG colour-blindness filters for Lens mode (GPU-accelerated, zero JS cost) -->
-  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
-    <defs>
-      <filter id="lens-cb-protan" color-interpolation-filters="linearRGB">
-        <feColorMatrix type="matrix" values="
-          0.567 0.433 0     0 0
-          0.558 0.442 0     0 0
-          0     0.242 0.758 0 0
-          0     0     0     1 0"/>
-      </filter>
-      <filter id="lens-cb-deutan" color-interpolation-filters="linearRGB">
-        <feColorMatrix type="matrix" values="
-          0.625 0.375 0   0 0
-          0.700 0.300 0   0 0
-          0     0.300 0.7 0 0
-          0     0     0   1 0"/>
-      </filter>
-      <filter id="lens-cb-tritan" color-interpolation-filters="linearRGB">
-        <feColorMatrix type="matrix" values="
-          0.950 0.050 0     0 0
-          0     0.433 0.567 0 0
-          0     0.475 0.525 0 0
-          0     0     0     1 0"/>
-      </filter>
-    </defs>
-  </svg>
   </body>
 </html>
