@@ -1,0 +1,33 @@
+Redesign the app's UI while preserving 100% of its existing functionality, logic, navigation, APIs, database connections, and user flows. Do NOT remove, rename, or break any existing features.
+
+Design goals:
+- Make the interface feel more cheerful, friendly, and welcoming.
+- Keep the current layout and structure mostly intact (no drastic redesign).
+- Modernize the visual appearance without affecting usability.
+- Add subtle cartoon-inspired illustrations, rounded shapes, playful icons, and soft decorative elements where appropriate.
+- Use a vibrant yet balanced color palette with bright blues, greens, yellows, oranges, and pastel accents.
+- Increase whitespace and improve visual hierarchy.
+- Use rounded corners (12–20px), softer shadows, and smooth transitions.
+- Replace plain buttons with more colorful, friendly-looking buttons while maintaining accessibility.
+- Improve typography using a modern rounded font where possible while keeping readability high.
+- Add subtle hover, tap, and loading animations that feel smooth and playful.
+- Make cards more attractive with slight gradients or colorful accents.
+- Improve empty states by adding cute illustrations or friendly messages.
+- Enhance onboarding and informational screens with small mascot/cartoon elements.
+- Add colorful section headers and better spacing between components.
+- Ensure the interface feels suitable for students and educational use.
+
+Constraints:
+- DO NOT change any application logic.
+- DO NOT modify backend code.
+- DO NOT remove any existing functionality.
+- DO NOT change routes, APIs, or state management.
+- DO NOT introduce breaking changes.
+- Keep all forms, buttons, and workflows functioning exactly as before.
+- Maintain responsiveness across desktop, tablet, and mobile.
+- Keep accessibility in mind (good contrast, readable fonts, proper button sizes).
+
+Overall style:
+Think "modern educational app" with a playful, friendly personality—not childish. The UI should feel clean, professional, colorful, and inviting, using tasteful cartoon illustrations and subtle decorative elements without becoming cluttered.
+
+Only update the UI/UX layer and styling while keeping the entire application behavior identical.
