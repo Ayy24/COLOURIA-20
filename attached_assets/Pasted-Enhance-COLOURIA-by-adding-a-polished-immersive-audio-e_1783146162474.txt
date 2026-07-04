@@ -1,0 +1,100 @@
+Enhance COLOURIA by adding a polished, immersive audio experience while preserving 100% of the app's existing functionality.
+
+## Goal
+Create a calm, colourful, and enjoyable atmosphere using subtle background music and high-quality sound effects. The audio should enhance the user experience, never distract from it.
+
+## Background Music
+- Add one looping background soundtrack across the app.
+- Music should be soft, cheerful, relaxing, and creativity-inspired.
+- Style: light lo-fi, playful marimba, soft piano, xylophone, ukulele, gentle synth pads, or educational game ambience.
+- Tempo should be slow to medium (70–100 BPM).
+- No vocals.
+- No sudden loud sounds.
+- Music should loop seamlessly without noticeable transitions.
+- Automatically fade in when entering the app.
+- Fade out smoothly when leaving the app.
+- Default volume around 15–20%.
+
+## Sound Effects
+Use short, satisfying, premium-quality UI sounds.
+
+### Button Press
+- Soft wooden click or gentle pop.
+- Duration: under 150ms.
+
+### Successful Action
+- Bright sparkle or magical chime.
+- Positive but not overly dramatic.
+
+### Correct Answer
+- Happy bell, sparkle, or "ding".
+- Warm and rewarding.
+
+### Incorrect Answer
+- Gentle "oops" sound.
+- Avoid harsh buzzers or error alarms.
+
+### Card Flip
+- Soft paper flip or smooth swipe.
+
+### Colour Selection
+- Light paint drop or soft pop.
+
+### Unlock Achievement
+- Magical sparkle with a short ascending melody.
+
+### Complete Level
+- Short celebration melody (under 2 seconds).
+- Cute and satisfying.
+
+### Hover (Desktop)
+- Very subtle tick or pop.
+
+### Notification
+- Soft bell or water drop.
+
+## Audio Mixing Rules
+- Background music must always stay in the background.
+- Every sound effect should automatically duck (slightly reduce) the music volume by around 20–30% while it plays.
+- Never allow multiple loud sounds to overlap.
+- Limit simultaneous sound effects.
+- Prevent repeated button spam from creating overlapping audio.
+- Normalize all audio levels for consistency.
+
+## Settings
+Add an Audio Settings section containing:
+- Master Volume slider
+- Music Volume slider
+- Sound Effects Volume slider
+- Mute All toggle
+- Music On/Off
+- Sound Effects On/Off
+- Remember user preferences using local storage.
+
+## Performance
+- Preload audio efficiently.
+- Lazy load larger music files.
+- Keep latency extremely low.
+- Use compressed audio formats.
+- Ensure smooth playback on desktop and mobile.
+
+## Accessibility
+- App must remain fully usable without audio.
+- Audio is purely optional.
+- Respect reduced motion/audio preferences if available.
+
+## Theme
+Every sound should match COLOURIA's identity:
+- colourful
+- creative
+- educational
+- friendly
+- calming
+- playful
+- modern
+
+Avoid arcade, casino, sci-fi, futuristic, aggressive, horror, or overly cartoonish sounds.
+
+The overall audio experience should feel similar to premium educational apps and creative learning games, where the sound design is subtle, polished, and relaxing rather than loud or distracting.
+
+Do not modify any existing app logic, backend, database, navigation, or functionality. Only enhance the audio experience.

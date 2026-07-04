@@ -1,0 +1,68 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "ZTQvCu8k7nONljBWrrSWh"
+uri = "file://artifacts/colouria2/public/audio/sfx-correct.mp3"
+type = "audio"
+title = "colouria sfx correct"
+
+[[outputs]]
+id = "E3ubD43nfeR4_DIrFOjxK"
+uri = "file://artifacts/colouria2/public/audio/sfx-success.mp3"
+type = "audio"
+title = "colouria sfx success"
+
+[[outputs]]
+id = "Csa1nmrondE1Cm5lCoUMB"
+uri = "file://artifacts/colouria2/public/audio/sfx-incorrect.mp3"
+type = "audio"
+title = "colouria sfx incorrect"
+
+[[outputs]]
+id = "xaJWLu6qAkjky8l06dqUO"
+uri = "file://artifacts/colouria2/public/audio/sfx-achievement.mp3"
+type = "audio"
+title = "colouria sfx achievement"
+
+[[outputs]]
+id = "wvGtq9HiEHggv_i_IuDbc"
+uri = "file://artifacts/colouria2/public/audio/sfx-notify.mp3"
+type = "audio"
+title = "colouria sfx notify"
+
+[[outputs]]
+id = "TAEXlpehHcEN01Undediv"
+uri = "file://artifacts/colouria2/public/audio/bgm.mp3"
+type = "audio"
+title = "colouria bgm loop"
+
+[[outputs]]
+id = "3BwDqOvTW-NSuD5rJI6Oc"
+uri = "file://artifacts/colouria2/public/audio/sfx-click.mp3"
+type = "audio"
+title = "colouria sfx click"
+
+[[outputs]]
+id = "fRRHhY4a3BcaZF--4v7AP"
+uri = "file://artifacts/colouria2/public/audio/sfx-flip.mp3"
+type = "audio"
+title = "colouria sfx flip"
+
+[[outputs]]
+id = "zqbR0-44DtB8i-XLutb94"
+uri = "file://artifacts/colouria2/public/audio/sfx-select.mp3"
+type = "audio"
+title = "colouria sfx select"
+
+[[outputs]]
+id = "xZweBt68fAxaig84NMGDe"
+uri = "file://artifacts/colouria2/public/audio/sfx-complete.mp3"
+type = "audio"
+title = "colouria sfx complete"
+
+[[outputs]]
+id = "v4ZaqRkia0zBOa1QMr9mT"
+uri = "file://artifacts/colouria2/public/audio/sfx-hover.mp3"
+type = "audio"
+title = "colouria sfx hover"
