@@ -163,6 +163,7 @@
         color: #fff;
         box-shadow: 0 2px 10px rgba(147, 51, 234, 0.4);
       }
+      .
 
       /* ── Header ── */
       .hdr {
@@ -1228,8 +1229,11 @@
     <div id="bgWrap"></div>
 
     <!-- ══ LANGUAGE TOGGLE ══ -->
-    <div id="langToggle">
-      <button class="lang-btn active" onclick="setLanguage('bm')" id="btnBM">
+        <div id="langToggle">
+          <button class="lang-btn active" onclick="toggleSound()" id="soundToggleBtn" style="margin-right: 6px;">
+            🔊 ON
+          </button>
+          <button class="lang-btn active" onclick="setLanguage('bm')" id="btnBM">
         🇲🇾 BM
       </button>
       <button class="lang-btn" onclick="setLanguage('en')" id="btnEN">
@@ -1976,7 +1980,7 @@
           "lens.lbl.type": "Jenis Warna",
           "lens.lbl.code": "Kod Warna",
           "lens.lbl.mix": "Cara Campuran",
-          "lens.cat.warm": "Warna Hangat",
+          "lens.cat.warm": "Warna Panas",
           "lens.cat.cool": "Warna Sejuk",
           "lens.cat.neutral": "Warna Neutral",
           "lens.err.camera": "Kamera tidak boleh dibuka. Cuba pilih gambar! 📷",
@@ -2388,175 +2392,192 @@
 
       /* ── helpers used inside NAMED init (function-declarations hoist) ── */
       function autocat(r, g, b) {
-        const M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m;
+        const M = Math.max(r, g, b),
+          m = Math.min(r, g, b),
+          d = M - m;
         if (d < 30) return "Neutral";
-        const h = M === r ? (((g - b) / d) % 6 + 6) % 6 * 60
-                : M === g ? ((b - r) / d + 2) * 60
-                          : ((r - g) / d + 4) * 60;
-        return (h < 100 || h >= 310) ? "Hangat" : "Sejuk";
+        const h =
+          M === r
+            ? (((((g - b) / d) % 6) + 6) % 6) * 60
+            : M === g
+              ? ((b - r) / d + 2) * 60
+              : ((r - g) / d + 4) * 60;
+        return h < 100 || h >= 310 ? "Panas" : "Sejuk";
       }
       function automix(cat) {
-        return cat === "Hangat"
-          ? "Warna hangat. Boleh dihasilkan dengan mencampurkan merah atau kuning."
+        return cat === "Panas"
+          ? "Warna panas. Boleh dihasilkan dengan mencampurkan merah atau kuning."
           : cat === "Sejuk"
-          ? "Warna sejuk. Boleh dihasilkan dengan mencampurkan biru atau hijau."
-          : "Warna neutral. Campuran pelbagai warna dalam kadar yang sama.";
+            ? "Warna sejuk. Boleh dihasilkan dengan mencampurkan biru atau hijau."
+            : "Warna neutral. Campuran pelbagai warna dalam kadar yang sama.";
       }
       function automixEn(cat) {
-        return cat === "Hangat"
+        return cat === "Panas"
           ? "A warm colour. Created by mixing red or yellow primary colours."
           : cat === "Sejuk"
-          ? "A cool colour. Created by mixing blue or green primary colours."
-          : "A neutral colour. Mix different colours in equal amounts.";
+            ? "A cool colour. Created by mixing blue or green primary colours."
+            : "A neutral colour. Mix different colours in equal amounts.";
       }
       /* ── COMPREHENSIVE COLOR DATABASE (~130 CSS / X11 colours) ── */
       /* Format: [nameBM, nameEN, r, g, b]                          */
       const NAMED = (function () {
         const data = [
           /* — Merah / Reds — */
-          ["Merah","Red",255,45,45],
-          ["Merah Gelap","Dark Red",139,0,0],
-          ["Crimson","Crimson",220,20,60],
-          ["Maroon","Maroon",128,0,0],
-          ["Merah Bata","Firebrick",178,34,34],
-          ["Merah India","Indian Red",205,92,92],
-          ["Merah Tomato","Tomato",255,99,71],
-          ["Coral Muda","Light Coral",240,128,128],
+          ["Merah", "Red", 255, 45, 45],
+          ["Merah Gelap", "Dark Red", 139, 0, 0],
+          ["Crimson", "Crimson", 220, 20, 60],
+          ["Maroon", "Maroon", 128, 0, 0],
+          ["Merah Bata", "Firebrick", 178, 34, 34],
+          ["Merah India", "Indian Red", 205, 92, 92],
+          ["Merah Tomato", "Tomato", 255, 99, 71],
+          ["Coral Muda", "Light Coral", 240, 128, 128],
           /* — Merah Jambu / Pinks & Magentas — */
-          ["Merah Jambu","Pink",255,192,203],
-          ["Merah Jambu Muda","Light Pink",255,182,193],
-          ["Merah Jambu Terang","Hot Pink",255,105,180],
-          ["Merah Jambu Gelap","Deep Pink",255,20,147],
-          ["Merah Ros","Rose",255,0,127],
-          ["Merah Ungu Pucat","Pale Violet Red",219,112,147],
-          ["Magenta","Magenta",255,0,255],
-          ["Magenta Gelap","Dark Magenta",139,0,139],
-          ["Merah Ungu","Violet Red",199,21,133],
+          ["Merah Jambu", "Pink", 255, 192, 203],
+          ["Merah Jambu Muda", "Light Pink", 255, 182, 193],
+          ["Merah Jambu Terang", "Hot Pink", 255, 105, 180],
+          ["Merah Jambu Gelap", "Deep Pink", 255, 20, 147],
+          ["Merah Ros", "Rose", 255, 0, 127],
+          ["Merah Ungu Pucat", "Pale Violet Red", 219, 112, 147],
+          ["Magenta", "Magenta", 255, 0, 255],
+          ["Magenta Gelap", "Dark Magenta", 139, 0, 139],
+          ["Merah Ungu", "Violet Red", 199, 21, 133],
           /* — Jingga / Oranges — */
-          ["Jingga","Orange",255,140,0],
-          ["Jingga Merah","Orange Red",255,69,0],
-          ["Coral","Coral",255,127,80],
-          ["Salmon","Salmon",250,128,114],
-          ["Salmon Muda","Light Salmon",255,160,122],
-          ["Coklat Pasir","Sandy Brown",244,164,96],
-          ["Peach","Peach Puff",255,218,185],
-          ["Coklat Hangat","Peru",205,133,63],
+          ["Jingga", "Orange", 255, 140, 0],
+          ["Jingga Merah", "Orange Red", 255, 69, 0],
+          ["Coral", "Coral", 255, 127, 80],
+          ["Salmon", "Salmon", 250, 128, 114],
+          ["Salmon Muda", "Light Salmon", 255, 160, 122],
+          ["Coklat Pasir", "Sandy Brown", 244, 164, 96],
+          ["Peach", "Peach Puff", 255, 218, 185],
+          ["Coklat Hangat", "Peru", 205, 133, 63],
           /* — Kuning / Yellows — */
-          ["Kuning","Yellow",255,215,0],
-          ["Kuning Cerah","Bright Yellow",255,255,0],
-          ["Gold","Gold",218,165,32],
-          ["Gold Gelap","Dark Goldenrod",184,134,11],
-          ["Khaki","Khaki",240,230,140],
-          ["Khaki Gelap","Dark Khaki",189,183,107],
-          ["Gold Pucat","Pale Goldenrod",238,232,170],
-          ["Kuning Sutera","Cornsilk",255,248,220],
-          ["Kuning Lemon","Lemon Chiffon",255,250,205],
+          ["Kuning", "Yellow", 255, 215, 0],
+          ["Kuning Cerah", "Bright Yellow", 255, 255, 0],
+          ["Gold", "Gold", 218, 165, 32],
+          ["Gold Gelap", "Dark Goldenrod", 184, 134, 11],
+          ["Khaki", "Khaki", 240, 230, 140],
+          ["Khaki Gelap", "Dark Khaki", 189, 183, 107],
+          ["Gold Pucat", "Pale Goldenrod", 238, 232, 170],
+          ["Kuning Sutera", "Cornsilk", 255, 248, 220],
+          ["Kuning Lemon", "Lemon Chiffon", 255, 250, 205],
           /* — Kuning Hijau / Yellow-Greens — */
-          ["Kuning Hijau","Yellow Green",154,205,50],
-          ["Chartreuse","Chartreuse",127,255,0],
-          ["Hijau Kuning","Green Yellow",173,255,47],
-          ["Lime","Lime",0,255,0],
-          ["Hijau Lime","Lime Green",50,205,50],
-          ["Hijau Daun","Lawn Green",124,252,0],
-          ["Olive Kusam","Olive Drab",107,142,35],
-          ["Olive","Olive",128,128,0],
+          ["Kuning Hijau", "Yellow Green", 154, 205, 50],
+          ["Chartreuse", "Chartreuse", 127, 255, 0],
+          ["Hijau Kuning", "Green Yellow", 173, 255, 47],
+          ["Lime", "Lime", 0, 255, 0],
+          ["Hijau Lime", "Lime Green", 50, 205, 50],
+          ["Hijau Daun", "Lawn Green", 124, 252, 0],
+          ["Olive Kusam", "Olive Drab", 107, 142, 35],
+          ["Olive", "Olive", 128, 128, 0],
           /* — Hijau / Greens — */
-          ["Hijau","Green",34,197,94],
-          ["Hijau Gelap","Dark Green",0,100,0],
-          ["Hijau Hutan","Forest Green",34,139,34],
-          ["Hijau Laut","Sea Green",46,139,87],
-          ["Hijau Laut Cerah","Medium Sea Green",60,179,113],
-          ["Hijau Laut Pucat","Dark Sea Green",143,188,143],
-          ["Hijau Pucat","Pale Green",152,251,152],
-          ["Mint","Mint Green",152,255,152],
-          ["Hijau Segar","Spring Green",0,255,127],
-          ["Hijau Segar Muda","Medium Spring Green",0,250,154],
-          ["Hijau Embun","Honeydew",240,255,240],
+          ["Hijau", "Green", 34, 197, 94],
+          ["Hijau Gelap", "Dark Green", 0, 100, 0],
+          ["Hijau Hutan", "Forest Green", 34, 139, 34],
+          ["Hijau Laut", "Sea Green", 46, 139, 87],
+          ["Hijau Laut Cerah", "Medium Sea Green", 60, 179, 113],
+          ["Hijau Laut Pucat", "Dark Sea Green", 143, 188, 143],
+          ["Hijau Pucat", "Pale Green", 152, 251, 152],
+          ["Mint", "Mint Green", 152, 255, 152],
+          ["Hijau Segar", "Spring Green", 0, 255, 127],
+          ["Hijau Segar Muda", "Medium Spring Green", 0, 250, 154],
+          ["Hijau Embun", "Honeydew", 240, 255, 240],
           /* — Cyan & Teal — */
-          ["Cyan","Cyan",0,255,255],
-          ["Aquamarine","Aquamarine",127,255,212],
-          ["Aquamarine Sederhana","Medium Aquamarine",102,205,170],
-          ["Turquoise","Turquoise",64,224,208],
-          ["Turquoise Sederhana","Medium Turquoise",72,209,204],
-          ["Turquoise Pucat","Pale Turquoise",175,238,238],
-          ["Teal","Teal",0,128,128],
-          ["Cyan Gelap","Dark Cyan",0,139,139],
-          ["Biru Kadet","Cadet Blue",95,158,160],
-          ["Cyan Muda","Light Cyan",224,255,255],
+          ["Cyan", "Cyan", 0, 255, 255],
+          ["Aquamarine", "Aquamarine", 127, 255, 212],
+          ["Aquamarine Sederhana", "Medium Aquamarine", 102, 205, 170],
+          ["Turquoise", "Turquoise", 64, 224, 208],
+          ["Turquoise Sederhana", "Medium Turquoise", 72, 209, 204],
+          ["Turquoise Pucat", "Pale Turquoise", 175, 238, 238],
+          ["Teal", "Teal", 0, 128, 128],
+          ["Cyan Gelap", "Dark Cyan", 0, 139, 139],
+          ["Biru Kadet", "Cadet Blue", 95, 158, 160],
+          ["Cyan Muda", "Light Cyan", 224, 255, 255],
           /* — Biru / Blues — */
-          ["Biru","Blue",26,86,255],
-          ["Biru Cerah","Dodger Blue",30,144,255],
-          ["Biru Diraja","Royal Blue",65,105,225],
-          ["Biru Bunga","Cornflower Blue",100,149,237],
-          ["Biru Keluli","Steel Blue",70,130,180],
-          ["Biru Langit","Sky Blue",135,206,235],
-          ["Biru Langit Muda","Light Sky Blue",135,206,250],
-          ["Biru Langit Dalam","Deep Sky Blue",0,191,255],
-          ["Biru Serbuk","Powder Blue",176,224,230],
-          ["Biru Muda","Light Blue",173,216,230],
-          ["Biru Keluli Muda","Light Steel Blue",176,196,222],
-          ["Biru Alice","Alice Blue",240,248,255],
-          ["Biru Gelap","Dark Blue",0,0,139],
-          ["Biru Navy","Navy Blue",0,0,128],
-          ["Biru Tengah Malam","Midnight Blue",25,25,112],
-          ["Biru Sederhana","Medium Blue",0,0,205],
-          ["Periwinkle","Periwinkle",204,204,255],
-          ["Biru Batu Tulis","Slate Blue",106,90,205],
-          ["Biru Batu Tulis Gelap","Dark Slate Blue",72,61,139],
-          ["Biru Batu Tulis Cerah","Medium Slate Blue",123,104,238],
+          ["Biru", "Blue", 26, 86, 255],
+          ["Biru Cerah", "Dodger Blue", 30, 144, 255],
+          ["Biru Diraja", "Royal Blue", 65, 105, 225],
+          ["Biru Bunga", "Cornflower Blue", 100, 149, 237],
+          ["Biru Keluli", "Steel Blue", 70, 130, 180],
+          ["Biru Langit", "Sky Blue", 135, 206, 235],
+          ["Biru Langit Muda", "Light Sky Blue", 135, 206, 250],
+          ["Biru Langit Dalam", "Deep Sky Blue", 0, 191, 255],
+          ["Biru Serbuk", "Powder Blue", 176, 224, 230],
+          ["Biru Muda", "Light Blue", 173, 216, 230],
+          ["Biru Keluli Muda", "Light Steel Blue", 176, 196, 222],
+          ["Biru Alice", "Alice Blue", 240, 248, 255],
+          ["Biru Gelap", "Dark Blue", 0, 0, 139],
+          ["Biru Navy", "Navy Blue", 0, 0, 128],
+          ["Biru Tengah Malam", "Midnight Blue", 25, 25, 112],
+          ["Biru Sederhana", "Medium Blue", 0, 0, 205],
+          ["Periwinkle", "Periwinkle", 204, 204, 255],
+          ["Biru Batu Tulis", "Slate Blue", 106, 90, 205],
+          ["Biru Batu Tulis Gelap", "Dark Slate Blue", 72, 61, 139],
+          ["Biru Batu Tulis Cerah", "Medium Slate Blue", 123, 104, 238],
           /* — Ungu / Purples & Violets — */
-          ["Ungu","Purple",128,0,128],
-          ["Indigo","Indigo",75,0,130],
-          ["Violet","Violet",238,130,238],
-          ["Ungu Sederhana","Medium Purple",147,112,219],
-          ["Violet Gelap","Dark Violet",148,0,211],
-          ["Orchid","Orchid",218,112,214],
-          ["Orchid Sederhana","Medium Orchid",186,85,211],
-          ["Orchid Gelap","Dark Orchid",153,50,204],
-          ["Biru Violet","Blue Violet",138,43,226],
-          ["Ungu Rebecca","Rebecca Purple",102,51,153],
-          ["Lavender","Lavender",230,230,250],
-          ["Lavender Merah Jambu","Lavender Blush",255,240,245],
-          ["Ungu Pucat","Thistle",216,191,216],
-          ["Plum","Plum",221,160,221],
+          ["Ungu", "Purple", 128, 0, 128],
+          ["Indigo", "Indigo", 75, 0, 130],
+          ["Violet", "Violet", 238, 130, 238],
+          ["Ungu Sederhana", "Medium Purple", 147, 112, 219],
+          ["Violet Gelap", "Dark Violet", 148, 0, 211],
+          ["Orchid", "Orchid", 218, 112, 214],
+          ["Orchid Sederhana", "Medium Orchid", 186, 85, 211],
+          ["Orchid Gelap", "Dark Orchid", 153, 50, 204],
+          ["Biru Violet", "Blue Violet", 138, 43, 226],
+          ["Ungu Rebecca", "Rebecca Purple", 102, 51, 153],
+          ["Lavender", "Lavender", 230, 230, 250],
+          ["Lavender Merah Jambu", "Lavender Blush", 255, 240, 245],
+          ["Ungu Pucat", "Thistle", 216, 191, 216],
+          ["Plum", "Plum", 221, 160, 221],
           /* — Coklat / Browns — */
-          ["Coklat","Brown",165,42,42],
-          ["Coklat Pelana","Saddle Brown",139,69,19],
-          ["Sienna","Sienna",160,82,45],
-          ["Chocolate","Chocolate",210,105,30],
-          ["Coklat Terang","Burlywood",222,184,135],
-          ["Tan","Tan",210,180,140],
-          ["Coklat Kemerahan","Rosy Brown",188,143,143],
-          ["Kuning Gandum","Wheat",245,222,179],
-          ["Krim Pucat","Bisque",255,228,196],
-          ["Krim Madu","Moccasin",255,228,181],
-          ["Krim Hangat","Navajo White",255,222,173],
-          ["Krim Badam","Blanched Almond",255,235,205],
-          ["Putih Antik","Antique White",250,235,215],
-          ["Putih Linen","Linen",250,240,230],
-          ["Beige","Beige",245,245,220],
+          ["Coklat", "Brown", 165, 42, 42],
+          ["Coklat Pelana", "Saddle Brown", 139, 69, 19],
+          ["Sienna", "Sienna", 160, 82, 45],
+          ["Chocolate", "Chocolate", 210, 105, 30],
+          ["Coklat Terang", "Burlywood", 222, 184, 135],
+          ["Tan", "Tan", 210, 180, 140],
+          ["Coklat Kemerahan", "Rosy Brown", 188, 143, 143],
+          ["Kuning Gandum", "Wheat", 245, 222, 179],
+          ["Krim Pucat", "Bisque", 255, 228, 196],
+          ["Krim Madu", "Moccasin", 255, 228, 181],
+          ["Krim Hangat", "Navajo White", 255, 222, 173],
+          ["Krim Badam", "Blanched Almond", 255, 235, 205],
+          ["Putih Antik", "Antique White", 250, 235, 215],
+          ["Putih Linen", "Linen", 250, 240, 230],
+          ["Beige", "Beige", 245, 245, 220],
           /* — Neutral — */
-          ["Putih","White",255,255,255],
-          ["Hitam","Black",0,0,0],
-          ["Kelabu","Grey",128,128,128],
-          ["Silver","Silver",192,192,192],
-          ["Kelabu Gelap","Dim Grey",105,105,105],
-          ["Kelabu Muda","Light Grey",211,211,211],
-          ["Kelabu Tua","Dark Grey",169,169,169],
-          ["Kelabu Batu","Slate Grey",112,128,144],
-          ["Kelabu Cerah","Gainsboro",220,220,220],
-          ["Putih Salji","Snow",255,250,250],
-          ["Ivory","Ivory",255,255,240],
-          ["Putih Kekuningan","Off White",255,253,208],
-          ["Putih Renda","Old Lace",253,245,230],
-          ["Putih Kerang","Seashell",255,245,238],
-          ["Krim Mint","Mint Cream",245,255,250],
-          ["Biru Terang","Azure",240,255,255],
+          ["Putih", "White", 255, 255, 255],
+          ["Hitam", "Black", 0, 0, 0],
+          ["Kelabu", "Grey", 128, 128, 128],
+          ["Silver", "Silver", 192, 192, 192],
+          ["Kelabu Gelap", "Dim Grey", 105, 105, 105],
+          ["Kelabu Muda", "Light Grey", 211, 211, 211],
+          ["Kelabu Tua", "Dark Grey", 169, 169, 169],
+          ["Kelabu Batu", "Slate Grey", 112, 128, 144],
+          ["Kelabu Cerah", "Gainsboro", 220, 220, 220],
+          ["Putih Salji", "Snow", 255, 250, 250],
+          ["Ivory", "Ivory", 255, 255, 240],
+          ["Putih Kekuningan", "Off White", 255, 253, 208],
+          ["Putih Renda", "Old Lace", 253, 245, 230],
+          ["Putih Kerang", "Seashell", 255, 245, 238],
+          ["Krim Mint", "Mint Cream", 245, 255, 250],
+          ["Biru Terang", "Azure", 240, 255, 255],
         ];
         return data.map(([name, nameEn, r, g, b]) => {
           const cat = autocat(r, g, b);
-          const hex = "#" + [r, g, b].map(v => v.toString(16).padStart(2, "0")).join("");
-          return { name, nameEn, hex, r, g, b, cat, mix: automix(cat), mixEn: automixEn(cat) };
+          const hex =
+            "#" +
+            [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
+          return {
+            name,
+            nameEn,
+            hex,
+            r,
+            g,
+            b,
+            cat,
+            mix: automix(cat),
+            mixEn: automixEn(cat),
+          };
         });
       })();
 
@@ -2576,8 +2597,8 @@
         return curLang === "en" ? c.mixEn || c.mix : c.mix;
       }
       function catLabel(cat) {
-        if (cat === "Hangat")
-          return curLang === "en" ? "Warm Color" : "Warna Hangat";
+        if (cat === "Panas")
+          return curLang === "en" ? "Warm Color" : "Warna Panas";
         if (cat === "Sejuk")
           return curLang === "en" ? "Cool Color" : "Warna Sejuk";
         return curLang === "en" ? "Neutral Color" : "Warna Neutral";
@@ -2619,27 +2640,32 @@
       };
       /* ── CIE Lab conversion (D65 illuminant) ── */
       function rgb2lab(r, g, b) {
-        let R = r/255, G = g/255, B = b/255;
-        R = R > 0.04045 ? Math.pow((R+0.055)/1.055, 2.4) : R/12.92;
-        G = G > 0.04045 ? Math.pow((G+0.055)/1.055, 2.4) : G/12.92;
-        B = B > 0.04045 ? Math.pow((B+0.055)/1.055, 2.4) : B/12.92;
-        let X = (R*0.4124564 + G*0.3575761 + B*0.1804375) / 0.95047;
-        let Y = (R*0.2126729 + G*0.7151522 + B*0.0721750) / 1.00000;
-        let Z = (R*0.0193339 + G*0.1191920 + B*0.9503041) / 1.08883;
-        const f = v => v > 0.008856 ? Math.cbrt(v) : 7.787*v + 16/116;
-        return [116*f(Y) - 16, 500*(f(X)-f(Y)), 200*(f(Y)-f(Z))];
+        let R = r / 255,
+          G = g / 255,
+          B = b / 255;
+        R = R > 0.04045 ? Math.pow((R + 0.055) / 1.055, 2.4) : R / 12.92;
+        G = G > 0.04045 ? Math.pow((G + 0.055) / 1.055, 2.4) : G / 12.92;
+        B = B > 0.04045 ? Math.pow((B + 0.055) / 1.055, 2.4) : B / 12.92;
+        let X = (R * 0.4124564 + G * 0.3575761 + B * 0.1804375) / 0.95047;
+        let Y = (R * 0.2126729 + G * 0.7151522 + B * 0.072175) / 1.0;
+        let Z = (R * 0.0193339 + G * 0.119192 + B * 0.9503041) / 1.08883;
+        const f = (v) => (v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116);
+        return [116 * f(Y) - 16, 500 * (f(X) - f(Y)), 200 * (f(Y) - f(Z))];
       }
       /* Pre-compute Lab for every named colour once */
-      const NAMED_LAB = NAMED.map(c => rgb2lab(c.r, c.g, c.b));
+      const NAMED_LAB = NAMED.map((c) => rgb2lab(c.r, c.g, c.b));
       /* Delta-E CIE76 — humans cannot distinguish hue from lightness in RGB,
          but Lab separates them, so a saturated blue can never be "nearest grey" */
       const nearest = (r, g, b) => {
         const [L, A, B2] = rgb2lab(r, g, b);
-        return NAMED.reduce((best, c, i) => {
-          const [L2, A2, B3] = NAMED_LAB[i];
-          const d = Math.sqrt((L-L2)**2 + (A-A2)**2 + (B2-B3)**2);
-          return d < best.d ? { ...c, d } : best;
-        }, { ...NAMED[0], d: Infinity });
+        return NAMED.reduce(
+          (best, c, i) => {
+            const [L2, A2, B3] = NAMED_LAB[i];
+            const d = Math.sqrt((L - L2) ** 2 + (A - A2) ** 2 + (B2 - B3) ** 2);
+            return d < best.d ? { ...c, d } : best;
+          },
+          { ...NAMED[0], d: Infinity },
+        );
       };
       const avgMix = (hexes) => {
         if (!hexes.length) return "#808080";
@@ -2739,6 +2765,29 @@
       }
 
       /* ── SOUND ── */
+      const bgm = new Audio('audio/bgm.mp3');
+      bgm.loop = true;
+      bgm.volume = 0.15;
+      let soundEnabled = true;
+
+      function toggleSound() {
+        soundEnabled = !soundEnabled;
+        const btn = document.getElementById("soundToggleBtn");
+
+        if (soundEnabled) {
+          bgm.play().catch(err => console.log("Gagal mainkan audio:", err));
+          if (btn) {
+            btn.textContent = "🔊 ON";
+            btn.classList.add("active");
+          }
+        } else {
+          bgm.pause();
+          if (btn) {
+            btn.textContent = "🔇 OFF";
+            btn.classList.remove("active");
+          }
+        }
+      }
       function pop() {
         try {
           const AC = window.AudioContext || window.webkitAudioContext;
@@ -3604,6 +3653,13 @@
       document.addEventListener("DOMContentLoaded", () => {
         initBg();
         initHome();
+          const startBGM = () => {
+            bgm.play().catch(err => console.log(err));
+            document.removeEventListener('click', startBGM);
+            document.removeEventListener('pointerdown', startBGM);
+          };
+          document.addEventListener('click', startBGM);
+          document.addEventListener('pointerdown', startBGM);
         if (typeof applyTranslations === "function") applyTranslations();
         if (typeof setLanguage === "function") setLanguage(curLang);
         renderTubes();
